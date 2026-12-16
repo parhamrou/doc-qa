@@ -41,11 +41,19 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 
 scripts/test.sh
-python -m docqa.ingest.preview --pdf=/path/to/file.pdf
+python scripts/fetch_corpus.py                    # demo PDFs -> data/corpus/ (git-ignored)
+python -m docqa.ingest.preview --pdf=data/corpus/NIST.AI.100-1.pdf
 ```
+
+## Demo corpus
+
+Three official NIST AI-risk publications (public domain, 259 pages total) — see `CORPUS.md` for sources, sizes and
+checksums. `scripts/fetch_corpus.py` downloads them into `data/corpus/`; `data/` is git-ignored.
 
 ## Layout
 
 - `docqa/ingest/extract.py` — PyMuPDF text extraction per page with `{source, page, text}` metadata
 - `docqa/ingest/preview.py` — small CLI to inspect extraction on a PDF
+- `scripts/fetch_corpus.py` — downloads the demo corpus into `data/corpus/`
 - `scripts/test.sh` — runs every `*_test.py` module
+- `CORPUS.md` — corpus sources, licenses, page counts and checksums
