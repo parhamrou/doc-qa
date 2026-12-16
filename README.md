@@ -1,0 +1,39 @@
+# doc-qa
+
+Document Q&A with citations: upload PDFs, ask questions, and get answers grounded only in those documents. Every
+answer shows the source file and page, and the app says "I don't know" when the retrieved evidence is weak.
+
+Built step by step as an AI-engineering project.
+
+## Build progress
+
+| # | Step | Status |
+|---|---|---|
+| 1 | Extract text from each PDF page and keep metadata (file name, page number) | ✅ |
+| 2 | Split into chunks with overlap (start with 300–800 tokens) and keep the metadata | ⏳ |
+| 3 | Embed the chunks and store them in a vector database | ⏳ |
+| 4 | Retrieve the top-k chunks and build a prompt: answer only from this context | ⏳ |
+| 5 | Return the answer with citations (file + page) and show the retrieved chunks | ⏳ |
+| 6 | Add a refusal rule: if retrieval scores are low, say "I don't know" | ⏳ |
+| 7 | Deploy it (Streamlit Cloud or Hugging Face Spaces) and add the link to the resume | ⏳ |
+
+Evaluation (after the pipeline works): 20 test questions with expected answers and hit rate@k, 3 chunk sizes compared,
+latency and cost per query logged.
+
+## Running it
+
+Python 3.11.
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
+
+scripts/test.sh
+python -m docqa.ingest.preview --pdf=/path/to/file.pdf
+```
+
+## Layout
+
+- `docqa/ingest/extract.py` — PyMuPDF text extraction per page with `{source, page, text}` metadata
+- `docqa/ingest/preview.py` — small CLI to inspect extraction on a PDF
+- `scripts/test.sh` — runs every `*_test.py` module

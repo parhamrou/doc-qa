@@ -1,0 +1,2 @@
+absl-py==2.5.1
+pymupdf==2.2
