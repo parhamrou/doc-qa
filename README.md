@@ -14,7 +14,7 @@ Built step by step as an AI-engineering project.
 | 3 | Embed the chunks and store them in a vector database | ✅ |
 | 4 | Retrieve the top-k chunks and build a prompt: answer only from this context | ✅ |
 | 5 | Return the answer with citations (file + page) and show the retrieved chunks | ✅ |
-| 6 | Add a refusal rule: if retrieval scores are low, say "I don't know" | ⏳ |
+| 6 | Add a refusal rule: if retrieval scores are low, say "I don't know" | ✅ |
 | 7 | Deploy it (Streamlit Cloud or Hugging Face Spaces) and add the link to the resume | ⏳ |
 
 Evaluation (after the pipeline works): 20 test questions with expected answers and hit rate@k, 3 chunk sizes compared,
@@ -47,6 +47,7 @@ python -m docqa.ingest.preview_chunks --pdf=data/corpus/NIST.AI.100-1.pdf --chun
 python -m docqa.index.build                       # embed + persist Chroma index -> data/chroma/
 python -m docqa.index.preview_search --query="What are the characteristics of trustworthy AI?" --k=3
 python -m docqa.answering.preview_prompt --question="What are the characteristics of trustworthy AI?" --k=4
+python -m docqa.evaluation.calibrate_refusal    # retrieval-only threshold sweep on eval/questions.json
 cp .env.example .env    # then set GEMINI_API_KEY in .env
 python -m docqa.answering.ask --question="What are the characteristics of trustworthy AI?" --k=4
 ```
@@ -61,6 +62,14 @@ cost defaults to $0 and paid rates can be set via `LLM_INPUT_COST_PER_MILLION_US
 The embedding model is `BAAI/bge-small-en-v1.5` (local, 512-token limit, 384 dims); the index build passes its
 tokenizer to the chunker so chunks never exceed the model's limit. Chroma persists under `data/chroma/` (git-ignored)
 with a `config.json` recording the model and chunking settings.
+
+## Refusal gate
+
+`ask` refuses without calling the LLM when the best chunk's cosine distance exceeds **0.35** (or no chunks fit
+the context budget). The default was calibrated on `eval/questions.json` (20 answerable + 10 out-of-scope questions):
+hit@4 = 13/20; threshold 0.35 gave 0/20 false refusals on answerable questions and refused 7/10 out-of-scope questions
+(balanced accuracy 0.85). Override with `--distance_threshold=...` or `REFUSAL_DISTANCE_THRESHOLD` in `.env`; recalibrate
+if you change the embedding model or chunking.
 
 ## Demo corpus
 
@@ -80,8 +89,11 @@ checksums. `scripts/fetch_corpus.py` downloads them into `data/corpus/`; `data/`
 - `docqa/answering/retrieve.py` — `Retriever` (question embedding + top-k store search)
 - `docqa/answering/prompt.py` — grounded prompt + citation labels + context token budget
 - `docqa/answering/preview_prompt.py` — CLI to inspect retrieved chunks and the exact prompt
-- `docqa/answering/answer.py` — grounded answer pipeline, `AnswerResult`, citation parsing/validation, token cost
-- `docqa/answering/ask.py` — CLI that calls the configured LLM and prints answer, citations, chunks and stats
+- `docqa/answering/answer.py` — grounded answer pipeline, refusal gate, `AnswerResult`, citation validation, token cost
+- `docqa/answering/ask.py` — CLI that calls the configured LLM and prints answer, citations, chunks, refusal reason and stats
+- `eval/questions.json` — 20 answerable questions (verified against NIST pages) + 10 out-of-scope questions
+- `docqa/evaluation/questions.py` — eval-set loader/validator
+- `docqa/evaluation/calibrate_refusal.py` — retrieval-only threshold sweep CLI (hit@k, false-refusal / out-of-scope trade-off)
 - `docqa/llm/base.py` — provider-neutral `ChatMessage`, `Completion`, `ChatModel`
 - `docqa/llm/openai_compat.py` / `anthropic_model.py` — provider adapters
 - `docqa/llm/factory.py` — env-based provider selection (Gemini default, Groq/OpenRouter/OpenAI/Anthropic)

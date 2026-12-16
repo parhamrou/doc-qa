@@ -11,6 +11,7 @@ from docqa.ingest.chunk import count_tokens
 from docqa.llm import base
 
 _CITATION_PATTERN = re.compile(r"\[([^\[\]\n]+?),\s*p\.\s*(\d+)\s*\]")
+DEFAULT_DISTANCE_THRESHOLD = 0.35
 
 
 @dataclasses.dataclass(frozen=True)
@@ -36,6 +37,8 @@ class AnswerResult:
     llm_latency_seconds: float
     total_latency_seconds: float
     cost_usd: float
+    refused: bool
+    refusal_reason: str | None
 
 
 def parse_citations(text: str) -> list[Citation]:
@@ -78,8 +81,31 @@ def estimate_cost_usd(
     return (input_tokens * input_price_per_million_usd + output_tokens * output_price_per_million_usd) / 1_000_000
 
 
+def _refusal_result(
+    model: str,
+    retrieved: list[store.SearchResult],
+    reason: str,
+    started: float,
+) -> AnswerResult:
+    return AnswerResult(
+        answer=prompt.REFUSAL,
+        citations=[],
+        invalid_citations=[],
+        retrieved=retrieved,
+        used=[],
+        model=model,
+        input_tokens=0,
+        output_tokens=0,
+        llm_latency_seconds=0.0,
+        total_latency_seconds=time.perf_counter() - started,
+        cost_usd=0.0,
+        refused=True,
+        refusal_reason=reason,
+    )
+
+
 class Answerer:
-    """Retrieves chunks, asks the chat model to answer only from them, and validates citations."""
+    """Retrieves chunks, gates on retrieval distance, asks the model to answer from them, validates citations."""
 
     def __init__(
         self,
@@ -88,38 +114,34 @@ class Answerer:
         k: int = 4,
         max_context_tokens: int = 2000,
         max_output_tokens: int | None = None,
+        distance_threshold: float = DEFAULT_DISTANCE_THRESHOLD,
         input_price_per_million_usd: float = 0.0,
         output_price_per_million_usd: float = 0.0,
         token_count: collections.abc.Callable[[str], int] = count_tokens,
     ) -> None:
+        if distance_threshold < 0:
+            raise ValueError("distance_threshold must not be negative")
         self._retriever = retriever
         self._chat_model = chat_model
         self._k = k
         self._max_context_tokens = max_context_tokens
         self._max_output_tokens = max_output_tokens
+        self._distance_threshold = distance_threshold
         self._input_price = input_price_per_million_usd
         self._output_price = output_price_per_million_usd
         self._token_count = token_count
 
     def answer(self, question: str, source: str | None = None) -> AnswerResult:
-        """Answers `question`, returning `I don't know.` without calling the model if no chunk fits."""
+        """Answers `question`, refusing without an LLM call when retrieval evidence is too weak."""
         started = time.perf_counter()
         results = self._retriever.retrieve(question, k=self._k, source=source)
+        if not results:
+            return _refusal_result(self._chat_model.model, results, "no_context", started)
+        if results[0].distance > self._distance_threshold:
+            return _refusal_result(self._chat_model.model, results, "distance_threshold", started)
         used = prompt.select_chunks(results, self._max_context_tokens, self._token_count)
         if not used:
-            return AnswerResult(
-                answer=prompt.REFUSAL,
-                citations=[],
-                invalid_citations=[],
-                retrieved=results,
-                used=[],
-                model=self._chat_model.model,
-                input_tokens=0,
-                output_tokens=0,
-                llm_latency_seconds=0.0,
-                total_latency_seconds=time.perf_counter() - started,
-                cost_usd=0.0,
-            )
+            return _refusal_result(self._chat_model.model, results, "no_context", started)
         messages = prompt.build_prompt(
             question,
             used,
@@ -146,4 +168,6 @@ class Answerer:
                 self._input_price,
                 self._output_price,
             ),
+            refused=False,
+            refusal_reason=None,
         )

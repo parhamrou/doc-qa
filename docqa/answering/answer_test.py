@@ -78,6 +78,8 @@ class AnswererTest(absl.testing.absltest.TestCase):
         self.assertEqual(result.llm_latency_seconds, 0.25)
         self.assertGreaterEqual(result.total_latency_seconds, 0.0)
         self.assertEqual(result.cost_usd, 0.0)
+        self.assertFalse(result.refused)
+        self.assertIsNone(result.refusal_reason)
         self.assertEqual(model.calls[0][1], 123)
         self.assertEqual(len(model.calls[0][0]), 2)
         self.assertEqual(model.calls[0][0][0].role, "system")
@@ -101,7 +103,47 @@ class AnswererTest(absl.testing.absltest.TestCase):
         self.assertEqual((result.citations, result.invalid_citations), ([], []))
         self.assertEqual((result.retrieved, result.used), ([], []))
         self.assertEqual((result.input_tokens, result.output_tokens, result.cost_usd), (0, 0, 0.0))
+        self.assertTrue(result.refused)
+        self.assertEqual(result.refusal_reason, "no_context")
         self.assertEqual(model.calls, [])
+
+    def test_refuses_when_top_distance_exceeds_threshold(self) -> None:
+        model = _FakeChatModel("should not be called")
+        answerer = answer.Answerer(
+            _FakeRetriever(self.results),
+            model,
+            distance_threshold=0.05,
+            token_count=_word_count,
+        )
+
+        result = answerer.answer("How are risks handled?")
+
+        self.assertEqual(result.answer, prompt.REFUSAL)
+        self.assertTrue(result.refused)
+        self.assertEqual(result.refusal_reason, "distance_threshold")
+        self.assertEqual(result.retrieved, self.results)
+        self.assertEqual(result.used, [])
+        self.assertEqual((result.input_tokens, result.output_tokens, result.cost_usd), (0, 0, 0.0))
+        self.assertEqual(model.calls, [])
+
+    def test_top_distance_equal_to_threshold_is_accepted(self) -> None:
+        model = _FakeChatModel("Risks are measured [a.pdf, p. 3].")
+        answerer = answer.Answerer(
+            _FakeRetriever(self.results),
+            model,
+            distance_threshold=0.1,
+            token_count=_word_count,
+        )
+
+        result = answerer.answer("How are risks handled?")
+
+        self.assertFalse(result.refused)
+        self.assertEqual(result.citations, [answer.Citation(source="a.pdf", page=3)])
+        self.assertLen(model.calls, 1)
+
+    def test_negative_threshold_raises(self) -> None:
+        with self.assertRaises(ValueError):
+            answer.Answerer(_FakeRetriever(self.results), _FakeChatModel("x"), distance_threshold=-0.1)
 
     def test_chunks_excluded_by_budget_cannot_be_cited(self) -> None:
         model = _FakeChatModel("Risks [a.pdf, p. 3] and governance [b.pdf, p. 7].")

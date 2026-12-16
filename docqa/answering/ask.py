@@ -26,6 +26,11 @@ source = absl.flags.DEFINE_string(name="source", default=None, help="Only search
 show_chunks = absl.flags.DEFINE_boolean(
     name="show_chunks", default=True, help="Show the retrieved chunks after the answer."
 )
+distance_threshold = absl.flags.DEFINE_float(
+    name="distance_threshold",
+    default=None,
+    help="Cosine distance above which to refuse; defaults to REFUSAL_DISTANCE_THRESHOLD or the calibrated default.",
+)
 
 
 def _rate_from_env(name: str) -> float:
@@ -38,6 +43,16 @@ def _rate_from_env(name: str) -> float:
         raise ValueError(f"{name} must be a number, got {raw!r}") from error
 
 
+def _threshold_from_env() -> float:
+    raw = os.environ.get("REFUSAL_DISTANCE_THRESHOLD")
+    if not raw:
+        return answer.DEFAULT_DISTANCE_THRESHOLD
+    try:
+        return float(raw)
+    except ValueError as error:
+        raise ValueError(f"REFUSAL_DISTANCE_THRESHOLD must be a number, got {raw!r}") from error
+
+
 def main(argv: list[str]) -> None:
     """Answers `--question`, logging the answer, citations, retrieved chunks and query stats."""
     del argv  # Unused.
@@ -48,6 +63,7 @@ def main(argv: list[str]) -> None:
         chat_model = factory.create_chat_model()
         input_price = _rate_from_env("LLM_INPUT_COST_PER_MILLION_USD")
         output_price = _rate_from_env("LLM_OUTPUT_COST_PER_MILLION_USD")
+        threshold = distance_threshold.value if distance_threshold.value is not None else _threshold_from_env()
     except ValueError as error:
         raise absl.app.UsageError(str(error)) from error
     retriever = retrieve.Retriever(
@@ -60,11 +76,20 @@ def main(argv: list[str]) -> None:
         k=k.value,
         max_context_tokens=max_context_tokens.value,
         max_output_tokens=max_output_tokens.value,
+        distance_threshold=threshold,
         input_price_per_million_usd=input_price,
         output_price_per_million_usd=output_price,
     )
     result = answerer.answer(question.value, source=source.value)
     absl.logging.info("Answer:\n%s", result.answer)
+    if result.refused:
+        top_distance = f"{result.retrieved[0].distance:.3f}" if result.retrieved else "n/a"
+        absl.logging.info(
+            "Refused: reason=%s top_distance=%s threshold=%.3f",
+            result.refusal_reason,
+            top_distance,
+            threshold,
+        )
     if result.citations:
         cited = ", ".join(f"{citation.source}, p. {citation.page}" for citation in result.citations)
         absl.logging.info("Citations: %s", cited)

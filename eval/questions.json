@@ -1,0 +1,242 @@
+[
+  {
+    "id": "q01",
+    "question": "How does the AI RMF define AI actors?",
+    "answer": "The OECD definition used by the AI RMF: those who play an active role in the AI system lifecycle, including organizations and individuals that deploy or operate AI.",
+    "answerable": true,
+    "source": "NIST.AI.100-1.pdf",
+    "page": 7
+  },
+  {
+    "id": "q02",
+    "question": "What are the characteristics of trustworthy AI systems listed in the AI RMF?",
+    "answer": "Valid and reliable; safe; secure and resilient; accountable and transparent; explainable and interpretable; privacy-enhanced; and fair with harmful bias managed.",
+    "answerable": true,
+    "source": "NIST.AI.100-1.pdf",
+    "page": 17
+  },
+  {
+    "id": "q03",
+    "question": "What are the four functions of the AI RMF Core?",
+    "answer": "GOVERN, MAP, MEASURE, and MANAGE.",
+    "answerable": true,
+    "source": "NIST.AI.100-1.pdf",
+    "page": 25
+  },
+  {
+    "id": "q04",
+    "question": "What does the GOVERN 1.1 subcategory require?",
+    "answer": "Legal and regulatory requirements involving AI are understood, managed, and documented.",
+    "answerable": true,
+    "source": "NIST.AI.100-1.pdf",
+    "page": 27
+  },
+  {
+    "id": "q05",
+    "question": "What is an AI RMF use-case profile?",
+    "answer": "An implementation of the AI RMF functions, categories, and subcategories for a specific setting or application based on the Framework user's requirements, risk tolerance, and resources.",
+    "answerable": true,
+    "source": "NIST.AI.100-1.pdf",
+    "page": 38
+  },
+  {
+    "id": "q06",
+    "question": "Give two examples of AI-specific risks that NIST says are new or increased compared with traditional software risks.",
+    "answer": "Examples include training data that may not represent the context or intended use (with no available ground truth), datasets that become detached from their original context or stale, performance changes during training, difficulty predicting emergent failure modes, opacity and reproducibility concerns, and drift requiring more frequent maintenance.",
+    "answerable": true,
+    "source": "NIST.AI.100-1.pdf",
+    "page": 43
+  },
+  {
+    "id": "q07",
+    "question": "How does the Generative AI Profile define a profile?",
+    "answer": "An implementation of the AI RMF functions, categories, and subcategories for a specific setting, application, or technology (in this case Generative AI) based on the requirements, risk tolerance, and resources of the Framework user.",
+    "answerable": true,
+    "source": "NIST.AI.600-1.pdf",
+    "page": 5
+  },
+  {
+    "id": "q08",
+    "question": "What were the four primary considerations that focused the work of the Generative AI Public Working Group (GAI PWG)?",
+    "answer": "Governance, content provenance, pre-deployment testing, and incident disclosure.",
+    "answerable": true,
+    "source": "NIST.AI.600-1.pdf",
+    "page": 6
+  },
+  {
+    "id": "q09",
+    "question": "What is the CBRN Information or Capabilities risk in the Generative AI Profile?",
+    "answer": "Eased access to or synthesis of materially nefarious information or design capabilities related to chemical, biological, radiological, or nuclear (CBRN) weapons or other dangerous materials or agents.",
+    "answerable": true,
+    "source": "NIST.AI.600-1.pdf",
+    "page": 9
+  },
+  {
+    "id": "q10",
+    "question": "How does the Generative AI Profile define confabulation?",
+    "answer": "When GAI systems generate and confidently present erroneous or false content in response to prompts; it also includes outputs that diverge from prompts or contradict earlier statements, and is colloquially called hallucination or fabrication.",
+    "answerable": true,
+    "source": "NIST.AI.600-1.pdf",
+    "page": 10
+  },
+  {
+    "id": "q11",
+    "question": "Why do GAI systems raise data privacy risks according to the profile?",
+    "answer": "GAI training requires large volumes of data that may include personal data, raising risks to transparency, consent or individual participation, and purpose specification; models may leak, generate, or infer sensitive information, including through data memorization.",
+    "answerable": true,
+    "source": "NIST.AI.600-1.pdf",
+    "page": 11
+  },
+  {
+    "id": "q12",
+    "question": "What environmental impact risk does the Generative AI Profile attribute to GAI systems?",
+    "answer": "Training, maintaining, and running GAI systems are resource-intensive with large energy and carbon footprints; the profile notes that training a single transformer LLM can emit as much carbon as 300 round-trip flights between San Francisco and New York, and suggests distillation or compression can reduce inference impacts.",
+    "answerable": true,
+    "source": "NIST.AI.600-1.pdf",
+    "page": 12
+  },
+  {
+    "id": "q13",
+    "question": "What is the difference between direct and indirect prompt injection?",
+    "answer": "Prompt injection modifies the input to a GAI system so it behaves in unintended ways. Direct prompt injection has attackers crafting malicious prompts and entering them directly; indirect prompt injection exploits LLM-integrated applications by injecting prompts into data likely to be retrieved.",
+    "answerable": true,
+    "source": "NIST.AI.600-1.pdf",
+    "page": 15
+  },
+  {
+    "id": "q14",
+    "question": "What is the Value Chain and Component Integration risk described in the Generative AI Profile?",
+    "answer": "The non-transparent or untraceable integration of upstream third-party components, such as procured datasets, pre-trained models, and software libraries, that may be improperly obtained or not properly vetted, reducing transparency and accountability for downstream users.",
+    "answerable": true,
+    "source": "NIST.AI.600-1.pdf",
+    "page": 16
+  },
+  {
+    "id": "q15",
+    "question": "What does the AI RMF Playbook provide, and are its suggestions mandatory?",
+    "answer": "It provides suggested actions for achieving the outcomes in the AI RMF Core (Tables 1-4), aligned to subcategories across GOVERN, MAP, MEASURE, and MANAGE; it is neither a checklist nor a set of steps to follow in its entirety, and its suggestions are voluntary.",
+    "answerable": true,
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 4
+  },
+  {
+    "id": "q16",
+    "question": "What does the Playbook's MANAGE 2.2 subcategory cover?",
+    "answer": "Mechanisms are in place and applied to sustain the value of deployed AI systems; this includes regular monitoring to detect and respond to drift in performance and trustworthiness.",
+    "answerable": true,
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 45
+  },
+  {
+    "id": "q17",
+    "question": "What does the Playbook's MEASURE 2.5 subcategory require?",
+    "answer": "The AI system to be deployed is demonstrated to be valid and reliable, and limitations of its generalizability beyond the conditions under which the technology was developed are documented.",
+    "answerable": true,
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 111
+  },
+  {
+    "id": "q18",
+    "question": "What does the Playbook's MEASURE 2.7 subcategory cover?",
+    "answer": "AI system security and resilience, as identified in the MAP function, are evaluated and documented.",
+    "answerable": true,
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 115
+  },
+  {
+    "id": "q19",
+    "question": "What does the Playbook's MANAGE 4.1 subcategory call for?",
+    "answer": "Post-deployment AI system monitoring plans are implemented, including mechanisms for capturing and evaluating input from users and other relevant AI actors, appeal and override, decommissioning, incident response, recovery, and change management.",
+    "answerable": true,
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 56
+  },
+  {
+    "id": "q20",
+    "question": "What does the Playbook's MEASURE 1.1 subcategory say about selecting measurement approaches?",
+    "answer": "Approaches and metrics for measuring AI risks enumerated during the MAP function are selected starting with the most significant risks, and risks or trustworthiness characteristics that will not or cannot be measured are properly documented.",
+    "answerable": true,
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 98
+  },
+  {
+    "id": "u01",
+    "question": "What is the boiling point of water at sea level in degrees Celsius?",
+    "answer": null,
+    "answerable": false,
+    "source": null,
+    "page": null
+  },
+  {
+    "id": "u02",
+    "question": "Who won the 2018 FIFA World Cup?",
+    "answer": null,
+    "answerable": false,
+    "source": null,
+    "page": null
+  },
+  {
+    "id": "u03",
+    "question": "What is the maximum fine for violating the EU AI Act?",
+    "answer": null,
+    "answerable": false,
+    "source": null,
+    "page": null
+  },
+  {
+    "id": "u04",
+    "question": "What is the capital of Japan?",
+    "answer": null,
+    "answerable": false,
+    "source": null,
+    "page": null
+  },
+  {
+    "id": "u05",
+    "question": "What does the NIST AI RMF say about quantum computing?",
+    "answer": null,
+    "answerable": false,
+    "source": null,
+    "page": null
+  },
+  {
+    "id": "u06",
+    "question": "What was the name of the first LLM released by Google?",
+    "answer": null,
+    "answerable": false,
+    "source": null,
+    "page": null
+  },
+  {
+    "id": "u07",
+    "question": "What is the salary of the Chief AI Officer at NIST?",
+    "answer": null,
+    "answerable": false,
+    "source": null,
+    "page": null
+  },
+  {
+    "id": "u08",
+    "question": "Which programming language should be used to implement a web server according to the NIST AI RMF?",
+    "answer": null,
+    "answerable": false,
+    "source": null,
+    "page": null
+  },
+  {
+    "id": "u09",
+    "question": "What is the population of Göttingen?",
+    "answer": null,
+    "answerable": false,
+    "source": null,
+    "page": null
+  },
+  {
+    "id": "u10",
+    "question": "What is the chemical formula for table salt?",
+    "answer": null,
+    "answerable": false,
+    "source": null,
+    "page": null
+  }
+]
