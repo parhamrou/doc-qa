@@ -12,7 +12,7 @@ Built step by step as an AI-engineering project.
 | 1 | Extract text from each PDF page and keep metadata (file name, page number) | ✅ |
 | 2 | Split into chunks with overlap (start with 300–800 tokens) and keep the metadata | ✅ |
 | 3 | Embed the chunks and store them in a vector database | ✅ |
-| 4 | Retrieve the top-k chunks and build a prompt: answer only from this context | ⏳ |
+| 4 | Retrieve the top-k chunks and build a prompt: answer only from this context | ✅ |
 | 5 | Return the answer with citations (file + page) and show the retrieved chunks | ⏳ |
 | 6 | Add a refusal rule: if retrieval scores are low, say "I don't know" | ⏳ |
 | 7 | Deploy it (Streamlit Cloud or Hugging Face Spaces) and add the link to the resume | ⏳ |
@@ -46,7 +46,12 @@ python -m docqa.ingest.preview --pdf=data/corpus/NIST.AI.100-1.pdf
 python -m docqa.ingest.preview_chunks --pdf=data/corpus/NIST.AI.100-1.pdf --chunk_size=500 --overlap=75
 python -m docqa.index.build                       # embed + persist Chroma index -> data/chroma/
 python -m docqa.index.preview_search --query="What are the characteristics of trustworthy AI?" --k=3
+python -m docqa.answering.preview_prompt --question="What are the characteristics of trustworthy AI?" --k=4
 ```
+
+LLM calls are configured by `.env` (copy `.env.example`): `LLM_PROVIDER` defaults to `gemini`, `LLM_MODEL` defaults
+to `gemini-3.8-flash`, and `GEMINI_API_KEY` holds the key; OpenAI-compatible adapters cover OpenAI/Groq/OpenRouter and
+an Anthropic adapter covers Claude. Keys are never committed.
 
 The embedding model is `BAAI/bge-small-en-v1.5` (local, 512-token limit, 384 dims); the index build passes its
 tokenizer to the chunker so chunks never exceed the model's limit. Chroma persists under `data/chroma/` (git-ignored)
@@ -67,6 +72,13 @@ checksums. `scripts/fetch_corpus.py` downloads them into `data/corpus/`; `data/`
 - `docqa/index/store.py` — persistent Chroma store (cosine distance, metadata, source filter)
 - `docqa/index/build.py` — CLI that extracts, chunks with the embedder tokenizer, embeds and persists the index
 - `docqa/index/preview_search.py` — smoke-check search over the index
+- `docqa/answering/retrieve.py` — `Retriever` (question embedding + top-k store search)
+- `docqa/answering/prompt.py` — grounded prompt + citation labels + context token budget
+- `docqa/answering/preview_prompt.py` — CLI to inspect retrieved chunks and the exact prompt
+- `docqa/llm/base.py` — provider-neutral `ChatMessage`, `Completion`, `ChatModel`
+- `docqa/llm/openai_compat.py` / `anthropic_model.py` — provider adapters
+- `docqa/llm/factory.py` — env-based provider selection (Gemini default, Groq/OpenRouter/OpenAI/Anthropic)
+- `.env.example` — committed template for keys/provider/model settings
 - `scripts/fetch_corpus.py` — downloads the demo corpus into `data/corpus/`
 - `scripts/test.sh` — runs every `*_test.py` module
 - `CORPUS.md` — corpus sources, licenses, page counts and checksums
