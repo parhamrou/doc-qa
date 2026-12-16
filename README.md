@@ -10,7 +10,7 @@ Built step by step as an AI-engineering project.
 | # | Step | Status |
 |---|---|---|
 | 1 | Extract text from each PDF page and keep metadata (file name, page number) | ✅ |
-| 2 | Split into chunks with overlap (start with 300–800 tokens) and keep the metadata | ⏳ |
+| 2 | Split into chunks with overlap (start with 300–800 tokens) and keep the metadata | ✅ |
 | 3 | Embed the chunks and store them in a vector database | ⏳ |
 | 4 | Retrieve the top-k chunks and build a prompt: answer only from this context | ⏳ |
 | 5 | Return the answer with citations (file + page) and show the retrieved chunks | ⏳ |
@@ -43,6 +43,7 @@ pip install -r requirements-dev.txt
 scripts/test.sh
 python scripts/fetch_corpus.py                    # demo PDFs -> data/corpus/ (git-ignored)
 python -m docqa.ingest.preview --pdf=data/corpus/NIST.AI.100-1.pdf
+python -m docqa.ingest.preview_chunks --pdf=data/corpus/NIST.AI.100-1.pdf --chunk_size=500 --overlap=75
 ```
 
 ## Demo corpus
@@ -53,7 +54,9 @@ checksums. `scripts/fetch_corpus.py` downloads them into `data/corpus/`; `data/`
 ## Layout
 
 - `docqa/ingest/extract.py` — PyMuPDF text extraction per page with `{source, page, text}` metadata
+- `docqa/ingest/chunk.py` — sentence-aware token chunks with word overlap, keeping `{source, page, index, text}`
 - `docqa/ingest/preview.py` — small CLI to inspect extraction on a PDF
+- `docqa/ingest/preview_chunks.py` — small CLI to inspect chunk counts, token sizes and overlap on a PDF
 - `scripts/fetch_corpus.py` — downloads the demo corpus into `data/corpus/`
 - `scripts/test.sh` — runs every `*_test.py` module
 - `CORPUS.md` — corpus sources, licenses, page counts and checksums
