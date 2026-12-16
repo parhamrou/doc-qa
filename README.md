@@ -20,6 +20,18 @@ Built step by step as an AI-engineering project.
 Evaluation (after the pipeline works): 20 test questions with expected answers and hit rate@k, 3 chunk sizes compared,
 latency and cost per query logged.
 
+## Planned design
+
+- **Hand-written pipeline** (extract → chunk → embed → retrieve → generate) instead of LangChain/LlamaIndex, so every
+  step is explainable in an interview.
+- **Local embeddings** with `sentence-transformers` (`all-MiniLM-L6-v2`), **Chroma** as the vector store, **Streamlit**
+  for the chat UI. (Pending confirmation; local embeddings mean zero retrieval cost.)
+- **Swappable LLM provider:** the generation step talks to a `ChatModel` interface; adapters wrap OpenAI-compatible
+  APIs (OpenAI, Groq, OpenRouter, Gemini-compatible endpoint) and Anthropic. Provider, model and key come from env
+  vars / Streamlit secrets, so moving from Claude/OpenAI to a free-tier provider is configuration, not code.
+- **Real open-license PDFs** downloaded to `data/` (git-ignored) from public corpora; evaluation questions come from a
+  real benchmark or are written against real documents, never fabricated sample text.
+
 ## Running it
 
 Python 3.11.
