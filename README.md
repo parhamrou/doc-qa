@@ -1,9 +1,23 @@
 # doc-qa
 
-Document Q&A with citations: upload PDFs, ask questions, and get answers grounded only in those documents. Every
-answer shows the source file and page, and the app says "I don't know" when the retrieved evidence is weak.
+**Document Q&A with Citations** — upload PDFs, ask questions, and get answers grounded only in those documents. Every
+answer cites its source file and page, and the app says “I don't know.” when the retrieved evidence is weak.
 
-Built step by step as an AI-engineering project.
+[**Live app**](https://docragquestionanswer.streamlit.app/) · [GitHub](https://github.com/parhamrou/doc-qa)
+
+Built step by step as an AI-engineering portfolio project.
+
+## Highlights
+
+- **Hand-written RAG pipeline:** PyMuPDF page extraction → sentence-aware chunks with overlap → local
+  `bge-small-en-v1.5` embeddings in Chroma → top-k retrieval → grounded prompt with file + page citations →
+  swappable LLM (Gemini default; OpenAI/Groq/OpenRouter/Anthropic adapters).
+- **Refusal + citations:** retrieval-distance refusal gate calibrated on 20 answerable + 10 out-of-scope questions
+  (0/20 gate false refusals, 10/10 out-of-scope refused by gate + prompt); citations validated against retrieved chunks.
+- **Chunk-size evaluation:** compared 300 / 400 / 500-token chunks on 3 NIST PDFs (259 pages); chose
+  **300 tokens / 45 overlap** (hit@4 0.65, faithfulness / relevance 5.0 / 5.0 by LLM judge, ~2.1 s/query, $0 free tier).
+- **Streamlit app:** demo corpus + PDF upload, chat history, retrieved-chunk inspection, and latency/token/cost stats.
+  78 tests passing.
 
 ## Build progress
 
@@ -17,10 +31,7 @@ Built step by step as an AI-engineering project.
 | 6 | Add a refusal rule: if retrieval scores are low, say "I don't know" | ✅ |
 | 7 | Deploy it (Streamlit Cloud or Hugging Face Spaces) and add the link to the resume | ✅ |
 
-Evaluation (after the pipeline works): 20 test questions with expected answers and hit rate@k, 3 chunk sizes compared,
-latency and cost per query logged.
-
-## Planned design
+## Design
 
 - **Hand-written pipeline** (extract → chunk → embed → retrieve → generate) instead of LangChain/LlamaIndex, so every
   step is explainable in an interview.
@@ -102,12 +113,15 @@ were capped at the embedder's 512-token limit, so we compared 300/400/500 instea
 **Chosen: 300 tokens / 45 overlap** — ties 500 on hit@4 and judge scores, but has better top-1 retrieval, lower latency
 and ~27% fewer input tokens. `docqa/config.py`, `build.py`, `demo_index/` and the app use 300/45.
 
-Caveats (also good interview talking points):
-- **Small dev set, same set used for threshold calibration** → numbers are not a generalization estimate.
+### Limitations and next steps
+
+- **Small dev set, same set used for threshold calibration** → these numbers are not a generalization estimate;
+  a held-out eval set and a larger question pool would make the comparison stronger.
 - **LLM-as-judge is the same model family** as the generator → possible self-preference/leniency; temperature 0 and a
-  strict JSON rubric reduce noise, but a human spot-check / second judge would be stronger.
+  strict JSON rubric reduce noise, but a human spot-check or a second judge model would be stronger.
 - 5/20 answerable questions were refused by the **model** at 300/500 (retrieval missed the gold page; the model honestly
-  said “I don't know.”); the refusal **gate itself** refused 0/20 answerable.
+  said “I don't know.”); the refusal **gate itself** refused 0/20 answerable. A reranker or hybrid keyword + vector
+  retrieval is the natural next improvement.
 - 3/10 out-of-scope questions are related-but-absent from the corpus and have low distances (0.22–0.26); the prompt
   instruction catches them (3 model refusals) even though the distance gate only refuses 7/10.
 - Citation parsing was fixed during evaluation to handle multi-citation brackets (`[file, p. 25, p. 8]`); recomputed
@@ -125,6 +139,11 @@ chunk size or corpus.
 - **Live app:** https://docragquestionanswer.streamlit.app/
 - **GitHub:** https://github.com/parhamrou/doc-qa
 - Local/fallback deployment steps: `DEPLOY.md` (Streamlit Community Cloud + Hugging Face Spaces).
+
+## License
+
+Code is released under the [MIT License](LICENSE). The demo corpus consists of US Government publications from NIST
+(public domain; see `CORPUS.md` for sources), and the committed `demo_index/` is derived from them.
 
 ## Layout
 
@@ -152,6 +171,7 @@ chunk size or corpus.
 - `demo_index/` — prebuilt Chroma index for the NIST demo corpus (public domain, 300-token chunks)
 - `eval/results/` — evaluation summary and raw per-question results
 - `DEPLOY.md` — GitHub + Streamlit Cloud / HF Spaces deployment steps and secrets
+- `LICENSE` — MIT license for the code
 - `docqa/llm/base.py` — provider-neutral `ChatMessage`, `Completion`, `ChatModel`
 - `docqa/llm/openai_compat.py` / `anthropic_model.py` — provider adapters
 - `docqa/llm/factory.py` — env-based provider selection (Gemini default, Groq/OpenRouter/OpenAI/Anthropic)

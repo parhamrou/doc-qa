@@ -1,5 +1,8 @@
 # Deploying doc-qa
 
+- **Live app:** https://docragquestionanswer.streamlit.app/
+- **GitHub:** https://github.com/parhamrou/doc-qa
+
 The app is a Streamlit app (`app.py`) with a committed public-domain demo index (`demo_index/`).
 
 ## 1. Push to GitHub
