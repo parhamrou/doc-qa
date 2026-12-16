@@ -11,7 +11,7 @@ Built step by step as an AI-engineering project.
 |---|---|---|
 | 1 | Extract text from each PDF page and keep metadata (file name, page number) | ✅ |
 | 2 | Split into chunks with overlap (start with 300–800 tokens) and keep the metadata | ✅ |
-| 3 | Embed the chunks and store them in a vector database | ⏳ |
+| 3 | Embed the chunks and store them in a vector database | ✅ |
 | 4 | Retrieve the top-k chunks and build a prompt: answer only from this context | ⏳ |
 | 5 | Return the answer with citations (file + page) and show the retrieved chunks | ⏳ |
 | 6 | Add a refusal rule: if retrieval scores are low, say "I don't know" | ⏳ |
@@ -44,7 +44,13 @@ scripts/test.sh
 python scripts/fetch_corpus.py                    # demo PDFs -> data/corpus/ (git-ignored)
 python -m docqa.ingest.preview --pdf=data/corpus/NIST.AI.100-1.pdf
 python -m docqa.ingest.preview_chunks --pdf=data/corpus/NIST.AI.100-1.pdf --chunk_size=500 --overlap=75
+python -m docqa.index.build                       # embed + persist Chroma index -> data/chroma/
+python -m docqa.index.preview_search --query="What are the characteristics of trustworthy AI?" --k=3
 ```
+
+The embedding model is `BAAI/bge-small-en-v1.5` (local, 512-token limit, 384 dims); the index build passes its
+tokenizer to the chunker so chunks never exceed the model's limit. Chroma persists under `data/chroma/` (git-ignored)
+with a `config.json` recording the model and chunking settings.
 
 ## Demo corpus
 
@@ -57,6 +63,10 @@ checksums. `scripts/fetch_corpus.py` downloads them into `data/corpus/`; `data/`
 - `docqa/ingest/chunk.py` — sentence-aware token chunks with word overlap, keeping `{source, page, index, text}`
 - `docqa/ingest/preview.py` — small CLI to inspect extraction on a PDF
 - `docqa/ingest/preview_chunks.py` — small CLI to inspect chunk counts, token sizes and overlap on a PDF
+- `docqa/index/embedder.py` — local `sentence-transformers` embedder (`bge-small-en-v1.5`) + tokenizer counting
+- `docqa/index/store.py` — persistent Chroma store (cosine distance, metadata, source filter)
+- `docqa/index/build.py` — CLI that extracts, chunks with the embedder tokenizer, embeds and persists the index
+- `docqa/index/preview_search.py` — smoke-check search over the index
 - `scripts/fetch_corpus.py` — downloads the demo corpus into `data/corpus/`
 - `scripts/test.sh` — runs every `*_test.py` module
 - `CORPUS.md` — corpus sources, licenses, page counts and checksums
