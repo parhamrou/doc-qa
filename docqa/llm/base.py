@@ -34,4 +34,5 @@ class ChatModel(typing.Protocol):
         self,
         messages: collections.abc.Sequence[ChatMessage],
         max_output_tokens: int | None = None,
+        temperature: float | None = None,
     ) -> Completion: ...

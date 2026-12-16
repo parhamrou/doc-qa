@@ -15,7 +15,7 @@ DEFAULT_MODELS: dict[str, str] = {
     "openai": "gpt-4o-mini",
     "groq": "llama-3.3-70b-versatile",
     "openrouter": "meta-llama/llama-3.3-70b-instruct:free",
-    "gemini": "gemini-3.8-flash",
+    "gemini": "gemini-3.1-flash-lite",
     "anthropic": "claude-sonnet-4-5",
 }
 PROVIDER_KEY_ENV: dict[str, str] = {

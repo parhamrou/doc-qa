@@ -47,15 +47,19 @@ class AnthropicChatModel:
         self,
         messages: collections.abc.Sequence[base.ChatMessage],
         max_output_tokens: int | None = None,
+        temperature: float | None = None,
     ) -> base.Completion:
         system, chat_messages = _split_system(messages)
+        request: dict[str, typing.Any] = {
+            "model": self.model,
+            "max_tokens": max_output_tokens if max_output_tokens is not None else _DEFAULT_MAX_OUTPUT_TOKENS,
+            "system": system,
+            "messages": chat_messages,
+        }
+        if temperature is not None:
+            request["temperature"] = temperature
         started = time.perf_counter()
-        response = self._client.messages.create(
-            model=self.model,
-            max_tokens=max_output_tokens if max_output_tokens is not None else _DEFAULT_MAX_OUTPUT_TOKENS,
-            system=system,
-            messages=chat_messages,
-        )
+        response = self._client.messages.create(**request)
         latency = time.perf_counter() - started
         usage = getattr(response, "usage", None)
         return base.Completion(

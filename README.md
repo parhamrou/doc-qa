@@ -15,7 +15,7 @@ Built step by step as an AI-engineering project.
 | 4 | Retrieve the top-k chunks and build a prompt: answer only from this context | ✅ |
 | 5 | Return the answer with citations (file + page) and show the retrieved chunks | ✅ |
 | 6 | Add a refusal rule: if retrieval scores are low, say "I don't know" | ✅ |
-| 7 | Deploy it (Streamlit Cloud or Hugging Face Spaces) and add the link to the resume | ⏳ |
+| 7 | Deploy it (Streamlit Cloud or Hugging Face Spaces) and add the link to the resume | ⏳ (app + eval done; deploy pending) |
 
 Evaluation (after the pipeline works): 20 test questions with expected answers and hit rate@k, 3 chunk sizes compared,
 latency and cost per query logged.
@@ -24,8 +24,8 @@ latency and cost per query logged.
 
 - **Hand-written pipeline** (extract → chunk → embed → retrieve → generate) instead of LangChain/LlamaIndex, so every
   step is explainable in an interview.
-- **Local embeddings** with `sentence-transformers` (`all-MiniLM-L6-v2`), **Chroma** as the vector store, **Streamlit**
-  for the chat UI. (Pending confirmation; local embeddings mean zero retrieval cost.)
+- **Local embeddings** with `sentence-transformers` (`BAAI/bge-small-en-v1.5`, 512-token limit, 384 dims), **Chroma**
+  as the vector store, **Streamlit** for the chat UI. Local embeddings mean zero retrieval cost.
 - **Swappable LLM provider:** the generation step talks to a `ChatModel` interface; adapters wrap OpenAI-compatible
   APIs (OpenAI, Groq, OpenRouter, Gemini-compatible endpoint) and Anthropic. Provider, model and key come from env
   vars / Streamlit secrets, so moving from Claude/OpenAI to a free-tier provider is configuration, not code.
@@ -43,17 +43,19 @@ pip install -r requirements-dev.txt
 scripts/test.sh
 python scripts/fetch_corpus.py                    # demo PDFs -> data/corpus/ (git-ignored)
 python -m docqa.ingest.preview --pdf=data/corpus/NIST.AI.100-1.pdf
-python -m docqa.ingest.preview_chunks --pdf=data/corpus/NIST.AI.100-1.pdf --chunk_size=500 --overlap=75
+python -m docqa.ingest.preview_chunks --pdf=data/corpus/NIST.AI.100-1.pdf
 python -m docqa.index.build                       # embed + persist Chroma index -> data/chroma/
 python -m docqa.index.preview_search --query="What are the characteristics of trustworthy AI?" --k=3
 python -m docqa.answering.preview_prompt --question="What are the characteristics of trustworthy AI?" --k=4
 python -m docqa.evaluation.calibrate_refusal    # retrieval-only threshold sweep on eval/questions.json
+python -m docqa.evaluation.run_eval              # full 3-chunk-size comparison (needs LLM key)
 cp .env.example .env    # then set GEMINI_API_KEY in .env
 python -m docqa.answering.ask --question="What are the characteristics of trustworthy AI?" --k=4
+streamlit run app.py
 ```
 
 LLM calls are configured by `.env` (copy `.env.example`): `LLM_PROVIDER` defaults to `gemini`, `LLM_MODEL` defaults
-to `gemini-3.8-flash`, and `GEMINI_API_KEY` holds the key; OpenAI-compatible adapters cover OpenAI/Groq/OpenRouter and
+to `gemini-3.1-flash-lite`, and `GEMINI_API_KEY` holds the key; OpenAI-compatible adapters cover OpenAI/Groq/OpenRouter and
 an Anthropic adapter covers Claude. Keys are never committed. `ask` logs the answer, parsed citations, invalid
 citations, retrieved chunks (marking any excluded by the context budget) and tokens/latency/cost per query; free-tier
 cost defaults to $0 and paid rates can be set via `LLM_INPUT_COST_PER_MILLION_USD` /
@@ -63,18 +65,65 @@ The embedding model is `BAAI/bge-small-en-v1.5` (local, 512-token limit, 384 dim
 tokenizer to the chunker so chunks never exceed the model's limit. Chroma persists under `data/chroma/` (git-ignored)
 with a `config.json` recording the model and chunking settings.
 
+## Streamlit app
+
+```bash
+streamlit run app.py
+```
+
+The app ships with the NIST AI-risk demo corpus (`demo_index/`), supports uploading PDFs (indexed for the session
+with the winning chunk size), and shows each answer with inline citations, invalid-citation warnings, retrieved chunks
+with distances, and query stats. Locally, configuration comes from `.env`; on Streamlit Cloud/HF Spaces use app
+secrets (`GEMINI_API_KEY`, optional `LLM_PROVIDER`/`LLM_MODEL`/`REFUSAL_DISTANCE_THRESHOLD`). User uploads are kept
+in a temporary directory only.
+
 ## Refusal gate
 
 `ask` refuses without calling the LLM when the best chunk's cosine distance exceeds **0.35** (or no chunks fit
 the context budget). The default was calibrated on `eval/questions.json` (20 answerable + 10 out-of-scope questions):
-hit@4 = 13/20; threshold 0.35 gave 0/20 false refusals on answerable questions and refused 7/10 out-of-scope questions
-(balanced accuracy 0.85). Override with `--distance_threshold=...` or `REFUSAL_DISTANCE_THRESHOLD` in `.env`; recalibrate
-if you change the embedding model or chunking.
+hit@4 = 13/20; threshold 0.35 gave 0/20 gate false refusals on answerable questions and refused 7/10 out-of-scope
+questions at the gate (balanced accuracy 0.85). The prompt's own “I don't know.” instruction refuses the remaining 3/10
+out-of-scope questions in evaluation. Override with `--distance_threshold=...` or `REFUSAL_DISTANCE_THRESHOLD` in
+`.env`; recalibrate if you change the embedding model or chunking.
+
+## Evaluation results
+
+Full report and raw per-question records: `eval/results/summary.md`, `eval/results/runs.json`. Conditions: 3 NIST PDFs
+(259 pages), 20 answerable + 10 out-of-scope questions, embedding `BAAI/bge-small-en-v1.5`, chat/judge
+`gemini-3.1-flash-lite` (temperature 0), retrieval k=4, context budget 2000 tokens, free-tier cost $0. Chunk sizes
+were capped at the embedder's 512-token limit, so we compared 300/400/500 instead of going to 800.
+
+| Chunk size | Chunks | Threshold | hit@4 | Top-1 | Refused answerable (gate+model) | Refused out-of-scope (gate+model) | Faithfulness | Answer relevance | Correctness | Citations valid/invalid | Latency mean/p95 (s) | Tokens in/out |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **300** | 640 | 0.35 | **0.65** | **0.55** | 5/20 (0+5) | 10/10 (7+3) | **5.00** | **5.00** | **4.93** | 19/0 | **2.09 / 4.35** | **1132/102** |
+| 400 | 511 | 0.35 | 0.60 | 0.40 | 3/20 (0+3) | 10/10 (7+3) | 4.82 | 4.65 | 4.53 | 22/0 | 2.33 / 5.94 | 1372/119 |
+| 500 | 401 | 0.35 | 0.65 | 0.50 | 5/20 (0+5) | 10/10 (7+3) | 5.00 | 5.00 | 4.93 | 19/0 | 2.22 / 5.34 | 1559/110 |
+
+**Chosen: 300 tokens / 45 overlap** — ties 500 on hit@4 and judge scores, but has better top-1 retrieval, lower latency
+and ~27% fewer input tokens. `docqa/config.py`, `build.py`, `demo_index/` and the app use 300/45.
+
+Caveats (also good interview talking points):
+- **Small dev set, same set used for threshold calibration** → numbers are not a generalization estimate.
+- **LLM-as-judge is the same model family** as the generator → possible self-preference/leniency; temperature 0 and a
+  strict JSON rubric reduce noise, but a human spot-check / second judge would be stronger.
+- 5/20 answerable questions were refused by the **model** at 300/500 (retrieval missed the gold page; the model honestly
+  said “I don't know.”); the refusal **gate itself** refused 0/20 answerable.
+- 3/10 out-of-scope questions are related-but-absent from the corpus and have low distances (0.22–0.26); the prompt
+  instruction catches them (3 model refusals) even though the distance gate only refuses 7/10.
+- Citation parsing was fixed during evaluation to handle multi-citation brackets (`[file, p. 25, p. 8]`); recomputed
+  citation validity is 19/0 (300), 22/0 (400), 19/0 (500).
 
 ## Demo corpus
 
 Three official NIST AI-risk publications (public domain, 259 pages total) — see `CORPUS.md` for sources, sizes and
-checksums. `scripts/fetch_corpus.py` downloads them into `data/corpus/`; `data/` is git-ignored.
+checksums. `scripts/fetch_corpus.py` downloads them into `data/corpus/`; `data/` is git-ignored. `demo_index/` is the
+committed prebuilt Chroma index for deployment; rebuild it with `python scripts/build_demo_index.py` after changing the
+chunk size or corpus.
+
+## Deployment
+
+See `DEPLOY.md` for GitHub + Streamlit Community Cloud (with Hugging Face Spaces fallback), secrets and smoke checks.
+The repo is ready to push; the public URL will be added here and to the CV/portfolio tracker once deployed.
 
 ## Layout
 
@@ -94,6 +143,14 @@ checksums. `scripts/fetch_corpus.py` downloads them into `data/corpus/`; `data/`
 - `eval/questions.json` — 20 answerable questions (verified against NIST pages) + 10 out-of-scope questions
 - `docqa/evaluation/questions.py` — eval-set loader/validator
 - `docqa/evaluation/calibrate_refusal.py` — retrieval-only threshold sweep CLI (hit@k, false-refusal / out-of-scope trade-off)
+- `docqa/evaluation/judge.py` — LLM-as-judge rubric + strict JSON parser
+- `docqa/evaluation/run_eval.py` — compares 3 chunk sizes, generates/judges answers, writes `eval/results/`
+- `docqa/config.py` — chosen chunk size/overlap and paths shared by the app/scripts
+- `app.py` + `docqa/ui/helpers.py` — Streamlit chat app (demo corpus + PDF upload, citations, chunks, stats)
+- `scripts/build_demo_index.py` — rebuilds the committed `demo_index/` from `data/corpus/`
+- `demo_index/` — prebuilt Chroma index for the NIST demo corpus (public domain, 300-token chunks)
+- `eval/results/` — evaluation summary and raw per-question results
+- `DEPLOY.md` — GitHub + Streamlit Cloud / HF Spaces deployment steps and secrets
 - `docqa/llm/base.py` — provider-neutral `ChatMessage`, `Completion`, `ChatModel`
 - `docqa/llm/openai_compat.py` / `anthropic_model.py` — provider adapters
 - `docqa/llm/factory.py` — env-based provider selection (Gemini default, Groq/OpenRouter/OpenAI/Anthropic)

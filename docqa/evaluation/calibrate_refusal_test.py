@@ -1,10 +1,10 @@
 import absl.testing.absltest
 
-from docqa.evaluation import calibrate_refusal, questions
+from docqa.evaluation import questions, refusal_metrics
 
 
-def _score(question_id: str, answerable: bool, distance: float | None) -> calibrate_refusal.QuestionScore:
-    return calibrate_refusal.QuestionScore(
+def _score(question_id: str, answerable: bool, distance: float | None) -> refusal_metrics.QuestionScore:
+    return refusal_metrics.QuestionScore(
         question=questions.EvalQuestion(
             id=question_id,
             question="q",
@@ -29,7 +29,7 @@ class ThresholdMetricsTest(absl.testing.absltest.TestCase):
             _score("u2", False, 0.5),
         ]
 
-        metrics = calibrate_refusal.threshold_metrics(scores, 0.3)
+        metrics = refusal_metrics.threshold_metrics(scores, 0.3)
 
         self.assertEqual(metrics.false_refusals, 0)
         self.assertEqual(metrics.unanswerable_refused, 2)
@@ -42,7 +42,7 @@ class ThresholdMetricsTest(absl.testing.absltest.TestCase):
             _score("u1", False, 0.30),
         ]
 
-        metrics = calibrate_refusal.threshold_metrics(scores, 0.30)
+        metrics = refusal_metrics.threshold_metrics(scores, 0.30)
 
         self.assertEqual(metrics.false_refusals, 2)
         self.assertEqual(metrics.unanswerable_refused, 0)
@@ -50,18 +50,18 @@ class ThresholdMetricsTest(absl.testing.absltest.TestCase):
 
     def test_choose_threshold_prefers_higher_balanced_accuracy(self) -> None:
         metrics_list = [
-            calibrate_refusal.ThresholdMetrics(0.30, 20, 3, 10, 7, 0.775),
-            calibrate_refusal.ThresholdMetrics(0.35, 20, 0, 10, 7, 0.850),
-            calibrate_refusal.ThresholdMetrics(0.40, 20, 0, 10, 6, 0.800),
+            refusal_metrics.ThresholdMetrics(0.30, 20, 3, 10, 7, 0.775),
+            refusal_metrics.ThresholdMetrics(0.35, 20, 0, 10, 7, 0.850),
+            refusal_metrics.ThresholdMetrics(0.40, 20, 0, 10, 6, 0.800),
         ]
 
-        best = calibrate_refusal.choose_threshold(metrics_list)
+        best = refusal_metrics.choose_threshold(metrics_list)
 
         self.assertEqual(best.threshold, 0.35)
 
     def test_choose_threshold_requires_metrics(self) -> None:
         with self.assertRaises(ValueError):
-            calibrate_refusal.choose_threshold([])
+            refusal_metrics.choose_threshold([])
 
 
 if __name__ == "__main__":

@@ -34,6 +34,7 @@ class _FakeChatModel:
         self,
         messages: list[base.ChatMessage],
         max_output_tokens: int | None = None,
+        temperature: float | None = None,
     ) -> base.Completion:
         self.calls.append((list(messages), max_output_tokens))
         return base.Completion(
@@ -176,12 +177,32 @@ class AnswererTest(absl.testing.absltest.TestCase):
 
         self.assertAlmostEqual(result.cost_usd, 0.002)
 
-    def test_parse_citations_handles_spacing_and_duplicates(self) -> None:
-        citations = answer.parse_citations("A [a.pdf, p. 3], B [ b.pdf , p. 12 ], C [a.pdf, p. 3].")
+    def test_parse_citations_handles_spacing_duplicates_and_page_variant(self) -> None:
+        citations = answer.parse_citations("A [a.pdf, p. 3], B [ b.pdf , p. 12 ], C [a.pdf, p. 3], D [c.pdf, page 7].")
 
         self.assertEqual(
             citations,
-            [answer.Citation(source="a.pdf", page=3), answer.Citation(source="b.pdf", page=12)],
+            [
+                answer.Citation(source="a.pdf", page=3),
+                answer.Citation(source="b.pdf", page=12),
+                answer.Citation(source="c.pdf", page=7),
+            ],
+        )
+
+    def test_parse_citations_handles_multiple_citations_in_one_bracket(self) -> None:
+        citations = answer.parse_citations(
+            "One [a.pdf, p. 3, p. 5], two [a.pdf, p. 3; b.pdf, p. 12], three [c.pdf, p. 7, d.pdf, p. 8]."
+        )
+
+        self.assertEqual(
+            citations,
+            [
+                answer.Citation(source="a.pdf", page=3),
+                answer.Citation(source="a.pdf", page=5),
+                answer.Citation(source="b.pdf", page=12),
+                answer.Citation(source="c.pdf", page=7),
+                answer.Citation(source="d.pdf", page=8),
+            ],
         )
 
     def test_estimate_cost_usd(self) -> None:

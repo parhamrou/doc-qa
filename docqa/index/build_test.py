@@ -4,7 +4,7 @@ import pathlib
 import absl.testing.absltest
 import pymupdf
 
-from docqa.index import build, store
+from docqa.index import builder, store
 from docqa.ingest.chunk import Chunk
 
 
@@ -42,7 +42,7 @@ class BuildIndexTest(absl.testing.absltest.TestCase):
         self.index_dir = self.temp_dir / "chroma"
 
     def test_builds_index_with_metadata_and_config(self) -> None:
-        chunks = build.build_index(
+        chunks = builder.build_index(
             self.corpus_dir,
             self.index_dir,
             _FakeEmbedder(),
@@ -70,7 +70,7 @@ class BuildIndexTest(absl.testing.absltest.TestCase):
         stale_store = store.ChunkStore(self.index_dir)
         stale_store.add([Chunk(source="old.pdf", page=1, index=0, text="stale")], [[1.0, 1.0]])
 
-        chunks = build.build_index(
+        chunks = builder.build_index(
             self.corpus_dir, self.index_dir, _FakeEmbedder(), chunk_size_tokens=10, overlap_tokens=2
         )
 
@@ -80,13 +80,13 @@ class BuildIndexTest(absl.testing.absltest.TestCase):
 
     def test_chunk_size_above_embedding_limit_raises(self) -> None:
         with self.assertRaises(ValueError):
-            build.build_index(self.corpus_dir, self.index_dir, _FakeEmbedder(), chunk_size_tokens=21)
+            builder.build_index(self.corpus_dir, self.index_dir, _FakeEmbedder(), chunk_size_tokens=21)
 
     def test_missing_pdfs_raise(self) -> None:
         empty_dir = self.temp_dir / "empty"
         empty_dir.mkdir()
         with self.assertRaises(FileNotFoundError):
-            build.build_index(empty_dir, self.index_dir, _FakeEmbedder(), chunk_size_tokens=10, overlap_tokens=2)
+            builder.build_index(empty_dir, self.index_dir, _FakeEmbedder(), chunk_size_tokens=10, overlap_tokens=2)
 
 
 if __name__ == "__main__":

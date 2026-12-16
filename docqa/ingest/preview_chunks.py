@@ -6,11 +6,16 @@ import absl.app
 import absl.flags
 import absl.logging
 
+from docqa import config
 from docqa.ingest import chunk, extract
 
 pdf = absl.flags.DEFINE_string(name="pdf", default=None, help="PDF file to chunk.")
-chunk_size = absl.flags.DEFINE_integer(name="chunk_size", default=500, help="Maximum tokens per chunk.")
-overlap = absl.flags.DEFINE_integer(name="overlap", default=75, help="Tokens repeated from the previous chunk.")
+chunk_size = absl.flags.DEFINE_integer(
+    name="chunk_size", default=config.BEST_CHUNK_SIZE, help="Maximum tokens per chunk."
+)
+overlap = absl.flags.DEFINE_integer(
+    name="overlap", default=config.BEST_OVERLAP, help="Tokens repeated from the previous chunk."
+)
 show = absl.flags.DEFINE_integer(name="show", default=3, help="Number of chunks to preview.")
 
 

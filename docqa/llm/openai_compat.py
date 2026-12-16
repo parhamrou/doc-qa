@@ -38,6 +38,7 @@ class OpenAICompatibleChatModel:
         self,
         messages: collections.abc.Sequence[base.ChatMessage],
         max_output_tokens: int | None = None,
+        temperature: float | None = None,
     ) -> base.Completion:
         request: dict[str, typing.Any] = {
             "model": self.model,
@@ -45,6 +46,8 @@ class OpenAICompatibleChatModel:
         }
         if max_output_tokens is not None:
             request["max_tokens"] = max_output_tokens
+        if temperature is not None:
+            request["temperature"] = temperature
         started = time.perf_counter()
         response = self._client.chat.completions.create(**request)
         latency = time.perf_counter() - started

@@ -10,7 +10,11 @@ from docqa.index import store
 from docqa.ingest.chunk import count_tokens
 from docqa.llm import base
 
-_CITATION_PATTERN = re.compile(r"\[([^\[\]\n]+?),\s*p\.\s*(\d+)\s*\]")
+_BRACKET_PATTERN = re.compile(r"\[([^\[\]\n]+)\]")
+_CITATION_ITEM = re.compile(
+    r"(?:(?P<source>[^,;\[\]\n]+?)\s*,\s*)?(?:p\.|page)\s*(?P<page>\d+)",
+    re.IGNORECASE,
+)
 DEFAULT_DISTANCE_THRESHOLD = 0.35
 
 
@@ -42,16 +46,21 @@ class AnswerResult:
 
 
 def parse_citations(text: str) -> list[Citation]:
-    """Extracts unique `[file, p. N]` citations in order of first appearance."""
+    """Extracts unique `[file, p. N]` citations, including multi-citation brackets, in first-seen order."""
     citations: list[Citation] = []
     seen: set[tuple[str, int]] = set()
-    for match in _CITATION_PATTERN.finditer(text):
-        source = match.group(1).strip()
-        page = int(match.group(2))
-        key = (source, page)
-        if key not in seen:
-            seen.add(key)
-            citations.append(Citation(source=source, page=page))
+    for bracket in _BRACKET_PATTERN.finditer(text):
+        current_source: str | None = None
+        for match in _CITATION_ITEM.finditer(bracket.group(1)):
+            source = match.group("source")
+            if source:
+                current_source = source.strip()
+            if not current_source:
+                continue
+            key = (current_source, int(match.group("page")))
+            if key not in seen:
+                seen.add(key)
+                citations.append(Citation(source=key[0], page=key[1]))
     return citations
 
 

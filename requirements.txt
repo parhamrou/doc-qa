@@ -6,5 +6,6 @@ openai==3.71.0
 pymupdf==2.2
 python-dotenv==1.2.4
 sentence-transformers==6.3.0
+streamlit==1.68.0
 tiktoken==0.14.0
 torch==2.15.0+cpu
