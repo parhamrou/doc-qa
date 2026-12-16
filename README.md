@@ -15,7 +15,7 @@ Built step by step as an AI-engineering project.
 | 4 | Retrieve the top-k chunks and build a prompt: answer only from this context | ✅ |
 | 5 | Return the answer with citations (file + page) and show the retrieved chunks | ✅ |
 | 6 | Add a refusal rule: if retrieval scores are low, say "I don't know" | ✅ |
-| 7 | Deploy it (Streamlit Cloud or Hugging Face Spaces) and add the link to the resume | ⏳ (app + eval done; deploy pending) |
+| 7 | Deploy it (Streamlit Cloud or Hugging Face Spaces) and add the link to the resume | ✅ |
 
 Evaluation (after the pipeline works): 20 test questions with expected answers and hit rate@k, 3 chunk sizes compared,
 latency and cost per query logged.
@@ -122,8 +122,9 @@ chunk size or corpus.
 
 ## Deployment
 
-See `DEPLOY.md` for GitHub + Streamlit Community Cloud (with Hugging Face Spaces fallback), secrets and smoke checks.
-The repo is ready to push; the public URL will be added here and to the CV/portfolio tracker once deployed.
+- **Live app:** https://docragquestionanswer.streamlit.app/
+- **GitHub:** https://github.com/parhamrou/doc-qa
+- Local/fallback deployment steps: `DEPLOY.md` (Streamlit Community Cloud + Hugging Face Spaces).
 
 ## Layout
 
