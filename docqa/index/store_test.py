@@ -71,6 +71,20 @@ class ChunkStoreTest(absl.testing.absltest.TestCase):
         with self.assertRaises(ValueError):
             self.store.search([1.0, 0.0], k=0)
 
+    def test_all_chunks_returns_sorted_chunks_after_reopen(self) -> None:
+        self.store.add(self.chunks, [[1.0, 0.0], [0.0, 1.0], [0.7, 0.7]])
+
+        chunks = store.ChunkStore(self.path).all_chunks()
+
+        self.assertEqual(
+            [(chunk.source, chunk.page, chunk.index) for chunk in chunks],
+            [("a.pdf", 1, 0), ("a.pdf", 2, 0), ("b.pdf", 5, 1)],
+        )
+        self.assertEqual(chunks[2].text, "gamma")
+
+    def test_all_chunks_on_empty_store(self) -> None:
+        self.assertEqual(self.store.all_chunks(), [])
+
 
 if __name__ == "__main__":
     absl.testing.absltest.main()

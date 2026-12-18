@@ -62,6 +62,20 @@ class ChunkStore:
         self._client.delete_collection(name=self._collection_name)
         self._collection = self._client.get_or_create_collection(name=self._collection_name, metadata=_SPACE)
 
+    def all_chunks(self) -> list[Chunk]:
+        """Returns every stored chunk in deterministic (source, page, index) order."""
+        response = self._collection.get(include=["documents", "metadatas"])
+        chunks = [
+            Chunk(
+                source=metadata["source"],
+                page=int(metadata["page"]),
+                index=int(metadata["index"]),
+                text=document,
+            )
+            for document, metadata in zip(response["documents"], response["metadatas"], strict=True)
+        ]
+        return sorted(chunks, key=lambda chunk: (chunk.source, chunk.page, chunk.index))
+
     def add(self, chunks: list[Chunk], embeddings: list[list[float]]) -> None:
         if len(chunks) != len(embeddings):
             raise ValueError("chunks and embeddings must have the same length")
