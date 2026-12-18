@@ -1,0 +1,352 @@
+[
+  {
+    "id": "q01",
+    "question": "How does the AI RMF define AI actors?",
+    "source": "NIST.AI.100-1.pdf",
+    "page": 7,
+    "kind": "natural"
+  },
+  {
+    "id": "q02",
+    "question": "What are the characteristics of trustworthy AI systems listed in the AI RMF?",
+    "source": "NIST.AI.100-1.pdf",
+    "page": 17,
+    "kind": "natural"
+  },
+  {
+    "id": "q03",
+    "question": "What are the four functions of the AI RMF Core?",
+    "source": "NIST.AI.100-1.pdf",
+    "page": 25,
+    "kind": "natural"
+  },
+  {
+    "id": "q04",
+    "question": "What does the GOVERN 1.1 subcategory require?",
+    "source": "NIST.AI.100-1.pdf",
+    "page": 27,
+    "kind": "natural"
+  },
+  {
+    "id": "q05",
+    "question": "What is an AI RMF use-case profile?",
+    "source": "NIST.AI.100-1.pdf",
+    "page": 38,
+    "kind": "natural"
+  },
+  {
+    "id": "q06",
+    "question": "Give two examples of AI-specific risks that NIST says are new or increased compared with traditional software risks.",
+    "source": "NIST.AI.100-1.pdf",
+    "page": 43,
+    "kind": "natural"
+  },
+  {
+    "id": "q07",
+    "question": "How does the Generative AI Profile define a profile?",
+    "source": "NIST.AI.600-1.pdf",
+    "page": 5,
+    "kind": "natural"
+  },
+  {
+    "id": "q08",
+    "question": "What were the four primary considerations that focused the work of the Generative AI Public Working Group (GAI PWG)?",
+    "source": "NIST.AI.600-1.pdf",
+    "page": 6,
+    "kind": "natural"
+  },
+  {
+    "id": "q09",
+    "question": "What is the CBRN Information or Capabilities risk in the Generative AI Profile?",
+    "source": "NIST.AI.600-1.pdf",
+    "page": 9,
+    "kind": "natural"
+  },
+  {
+    "id": "q10",
+    "question": "How does the Generative AI Profile define confabulation?",
+    "source": "NIST.AI.600-1.pdf",
+    "page": 10,
+    "kind": "natural"
+  },
+  {
+    "id": "q11",
+    "question": "Why do GAI systems raise data privacy risks according to the profile?",
+    "source": "NIST.AI.600-1.pdf",
+    "page": 11,
+    "kind": "natural"
+  },
+  {
+    "id": "q12",
+    "question": "What environmental impact risk does the Generative AI Profile attribute to GAI systems?",
+    "source": "NIST.AI.600-1.pdf",
+    "page": 12,
+    "kind": "natural"
+  },
+  {
+    "id": "q13",
+    "question": "What is the difference between direct and indirect prompt injection?",
+    "source": "NIST.AI.600-1.pdf",
+    "page": 15,
+    "kind": "natural"
+  },
+  {
+    "id": "q14",
+    "question": "What is the Value Chain and Component Integration risk described in the Generative AI Profile?",
+    "source": "NIST.AI.600-1.pdf",
+    "page": 16,
+    "kind": "natural"
+  },
+  {
+    "id": "q15",
+    "question": "What does the AI RMF Playbook provide, and are its suggestions mandatory?",
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 4,
+    "kind": "natural"
+  },
+  {
+    "id": "q16",
+    "question": "What does the Playbook's MANAGE 2.2 subcategory cover?",
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 45,
+    "kind": "natural"
+  },
+  {
+    "id": "q17",
+    "question": "What does the Playbook's MEASURE 2.5 subcategory require?",
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 111,
+    "kind": "natural"
+  },
+  {
+    "id": "q18",
+    "question": "What does the Playbook's MEASURE 2.7 subcategory cover?",
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 115,
+    "kind": "natural"
+  },
+  {
+    "id": "q19",
+    "question": "What does the Playbook's MANAGE 4.1 subcategory call for?",
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 56,
+    "kind": "natural"
+  },
+  {
+    "id": "q20",
+    "question": "What does the Playbook's MEASURE 1.1 subcategory say about selecting measurement approaches?",
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 98,
+    "kind": "natural"
+  },
+  {
+    "id": "r01",
+    "question": "What does the AI RMF 1.0 GOVERN 1.2 subcategory require?",
+    "source": "NIST.AI.100-1.pdf",
+    "page": 27,
+    "kind": "exact"
+  },
+  {
+    "id": "r02",
+    "question": "What does GOVERN 1.5 require for ongoing monitoring and periodic review in AI RMF 1.0?",
+    "source": "NIST.AI.100-1.pdf",
+    "page": 28,
+    "kind": "exact"
+  },
+  {
+    "id": "r03",
+    "question": "What does GOVERN 3.1 say about a diverse team in AI RMF 1.0?",
+    "source": "NIST.AI.100-1.pdf",
+    "page": 28,
+    "kind": "exact"
+  },
+  {
+    "id": "r04",
+    "question": "What does GOVERN 6.1 cover regarding third-party entities in AI RMF 1.0?",
+    "source": "NIST.AI.100-1.pdf",
+    "page": 29,
+    "kind": "exact"
+  },
+  {
+    "id": "r05",
+    "question": "What does MAP 1.2 cover in AI RMF 1.0?",
+    "source": "NIST.AI.100-1.pdf",
+    "page": 31,
+    "kind": "exact"
+  },
+  {
+    "id": "r06",
+    "question": "What does MAP 4.1 cover regarding legal risks of AI components in AI RMF 1.0?",
+    "source": "NIST.AI.100-1.pdf",
+    "page": 32,
+    "kind": "exact"
+  },
+  {
+    "id": "r07",
+    "question": "What does MEASURE 1.2 require for AI metrics and existing controls in AI RMF 1.0?",
+    "source": "NIST.AI.100-1.pdf",
+    "page": 34,
+    "kind": "exact"
+  },
+  {
+    "id": "r08",
+    "question": "What does MEASURE 2.6 require for evaluating safety risks in AI RMF 1.0?",
+    "source": "NIST.AI.100-1.pdf",
+    "page": 35,
+    "kind": "exact"
+  },
+  {
+    "id": "r09",
+    "question": "What does MANAGE 1.2 require for treating documented AI risks in AI RMF 1.0?",
+    "source": "NIST.AI.100-1.pdf",
+    "page": 37,
+    "kind": "exact"
+  },
+  {
+    "id": "r10",
+    "question": "What does MANAGE 4.2 call for regarding continual improvements in AI RMF 1.0?",
+    "source": "NIST.AI.100-1.pdf",
+    "page": 38,
+    "kind": "exact"
+  },
+  {
+    "id": "r11",
+    "question": "What is the publication month and year of NIST AI 600-1?",
+    "source": "NIST.AI.600-1.pdf",
+    "page": 2,
+    "kind": "exact"
+  },
+  {
+    "id": "r12",
+    "question": "What does action ID GV-1.2-001 require in NIST AI 600-1?",
+    "source": "NIST.AI.600-1.pdf",
+    "page": 18,
+    "kind": "exact"
+  },
+  {
+    "id": "r13",
+    "question": "What action IDs does NIST AI 600-1 list under GOVERN 1.5?",
+    "source": "NIST.AI.600-1.pdf",
+    "page": 20,
+    "kind": "exact"
+  },
+  {
+    "id": "r14",
+    "question": "What suggested action is listed as GV-1.7-001 in NIST AI 600-1?",
+    "source": "NIST.AI.600-1.pdf",
+    "page": 21,
+    "kind": "exact"
+  },
+  {
+    "id": "r15",
+    "question": "What does NIST AI 600-1 say under MAP 1.2?",
+    "source": "NIST.AI.600-1.pdf",
+    "page": 27,
+    "kind": "exact"
+  },
+  {
+    "id": "r16",
+    "question": "What suggested actions does NIST AI 600-1 list under MEASURE 2.6?",
+    "source": "NIST.AI.600-1.pdf",
+    "page": 36,
+    "kind": "exact"
+  },
+  {
+    "id": "r17",
+    "question": "What does action ID MS-2.7-001 require in NIST AI 600-1?",
+    "source": "NIST.AI.600-1.pdf",
+    "page": 37,
+    "kind": "exact"
+  },
+  {
+    "id": "r18",
+    "question": "What suggested actions does NIST AI 600-1 list under MANAGE 3.1?",
+    "source": "NIST.AI.600-1.pdf",
+    "page": 46,
+    "kind": "exact"
+  },
+  {
+    "id": "r19",
+    "question": "What suggested actions does NIST AI 600-1 list under MANAGE 4.1?",
+    "source": "NIST.AI.600-1.pdf",
+    "page": 48,
+    "kind": "exact"
+  },
+  {
+    "id": "r20",
+    "question": "What is the Information Integrity risk described in NIST AI 600-1?",
+    "source": "NIST.AI.600-1.pdf",
+    "page": 13,
+    "kind": "exact"
+  },
+  {
+    "id": "r21",
+    "question": "What does the AI RMF Playbook say under GOVERN 1.2?",
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 7,
+    "kind": "exact"
+  },
+  {
+    "id": "r22",
+    "question": "What does the AI RMF Playbook say under GOVERN 1.4?",
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 11,
+    "kind": "exact"
+  },
+  {
+    "id": "r23",
+    "question": "What does the AI RMF Playbook say under GOVERN 2.1?",
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 17,
+    "kind": "exact"
+  },
+  {
+    "id": "r24",
+    "question": "What does the AI RMF Playbook say under GOVERN 5.1?",
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 30,
+    "kind": "exact"
+  },
+  {
+    "id": "r25",
+    "question": "What does the AI RMF Playbook say under MAP 1.2?",
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 66,
+    "kind": "exact"
+  },
+  {
+    "id": "r26",
+    "question": "What does the AI RMF Playbook say under MAP 2.1?",
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 74,
+    "kind": "exact"
+  },
+  {
+    "id": "r27",
+    "question": "What does the AI RMF Playbook say under MAP 4.1?",
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 90,
+    "kind": "exact"
+  },
+  {
+    "id": "r28",
+    "question": "What does the AI RMF Playbook say under MEASURE 1.2?",
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 100,
+    "kind": "exact"
+  },
+  {
+    "id": "r29",
+    "question": "What does the AI RMF Playbook say under MEASURE 2.6?",
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 113,
+    "kind": "exact"
+  },
+  {
+    "id": "r30",
+    "question": "What does the AI RMF Playbook say under MANAGE 3.1?",
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 54,
+    "kind": "exact"
+  }
+]

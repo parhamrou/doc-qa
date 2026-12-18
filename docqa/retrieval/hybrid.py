@@ -14,7 +14,8 @@ class DenseRetriever(typing.Protocol):
     def retrieve(self, question: str, k: int = 4, source: str | None = None) -> list[store.SearchResult]: ...
 
 
-def _dense_hits(results: collections.abc.Sequence[store.SearchResult]) -> list[RetrievalHit]:
+def dense_hits(results: collections.abc.Sequence[store.SearchResult]) -> list[RetrievalHit]:
+    """Converts dense results to the comparable hit type; cosine similarity is the score."""
     return [
         RetrievalHit(
             source=result.source,
@@ -59,7 +60,7 @@ class HybridRetriever:
         if not question.strip():
             raise ValueError("question must not be empty")
         fetch_k = max(self._candidate_k, k)
-        dense = _dense_hits(self._dense.retrieve(question, k=fetch_k))
+        dense = dense_hits(self._dense.retrieve(question, k=fetch_k))
         lexical = self._lexical.search(question, k=fetch_k)
         fused = fusion.reciprocal_rank_fusion([dense, lexical], k=self._rrf_k)
         if self._reranker is None:
