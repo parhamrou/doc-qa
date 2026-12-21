@@ -22,9 +22,9 @@
         "mrr_at_10": 0.35438095238095246,
         "top1_rate": 0.3,
         "zero_result_rate": 0.6,
-        "p50_latency_ms": 79.33558100012306,
-        "p95_latency_ms": 90.64395099994726,
-        "mean_latency_ms": 78.25128516000404
+        "p50_latency_ms": 80.85503599977528,
+        "p95_latency_ms": 103.14316999938455,
+        "mean_latency_ms": 84.31321815998672
       },
       "by_kind": {
         "natural": {
@@ -34,9 +34,9 @@
           "mrr_at_10": 0.6071428571428572,
           "top1_rate": 0.55,
           "zero_result_rate": 0.35,
-          "p50_latency_ms": 81.3725850002811,
-          "p95_latency_ms": 89.58160800102632,
-          "mean_latency_ms": 80.21069880014693
+          "p50_latency_ms": 79.65761499963264,
+          "p95_latency_ms": 98.19474699997954,
+          "mean_latency_ms": 79.48971685000288
         },
         "exact": {
           "queries": 30,
@@ -45,9 +45,9 @@
           "mrr_at_10": 0.18587301587301586,
           "top1_rate": 0.13333333333333333,
           "zero_result_rate": 0.7666666666666667,
-          "p50_latency_ms": 76.1173749997397,
-          "p95_latency_ms": 90.64395099994726,
-          "mean_latency_ms": 76.94500939990878
+          "p50_latency_ms": 84.56957700036583,
+          "p95_latency_ms": 113.85376900034316,
+          "mean_latency_ms": 87.52888569997594
         }
       },
       "records": [
@@ -63,7 +63,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 82.26901099988027,
+          "latency_ms": 65.04226400011248,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -104,7 +104,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 85.73399099987,
+          "latency_ms": 71.18211399938446,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -145,7 +145,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 89.3632589995832,
+          "latency_ms": 64.7867560001032,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -186,7 +186,7 @@
           "reciprocal_rank_at_5": 0.5,
           "reciprocal_rank_at_10": 0.5,
           "zero_result": false,
-          "latency_ms": 89.32204600023397,
+          "latency_ms": 66.67648400070902,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -227,7 +227,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 83.7411800002883,
+          "latency_ms": 66.00784799957182,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -268,7 +268,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 98.28257400113216,
+          "latency_ms": 81.20142500047223,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -309,7 +309,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 74.1952680000395,
+          "latency_ms": 66.84616600068694,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -350,7 +350,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 74.8433720000321,
+          "latency_ms": 101.03384500052925,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -391,7 +391,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.16666666666666666,
           "zero_result": true,
-          "latency_ms": 85.3987379996397,
+          "latency_ms": 74.84816199939814,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -432,7 +432,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 66.7485050016694,
+          "latency_ms": 75.10457899934408,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -473,7 +473,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 67.40334200003417,
+          "latency_ms": 98.19474699997954,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -514,7 +514,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 67.42020199999388,
+          "latency_ms": 94.29433200057247,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -555,7 +555,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 69.19553400075529,
+          "latency_ms": 74.67244399958872,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -596,7 +596,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 83.04719899933843,
+          "latency_ms": 80.42367500002001,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -637,7 +637,7 @@
           "reciprocal_rank_at_5": 0.3333333333333333,
           "reciprocal_rank_at_10": 0.3333333333333333,
           "zero_result": false,
-          "latency_ms": 81.3725850002811,
+          "latency_ms": 87.21169299951725,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -678,7 +678,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 89.58160800102632,
+          "latency_ms": 95.0925390006887,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -719,7 +719,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 69.52513000032923,
+          "latency_ms": 79.65761499963264,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -760,7 +760,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 81.1118189994886,
+          "latency_ms": 80.28023600036249,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -801,7 +801,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 79.33558100012306,
+          "latency_ms": 80.85503599977528,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -842,7 +842,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.14285714285714285,
           "zero_result": true,
-          "latency_ms": 86.32303199919988,
+          "latency_ms": 86.38237699960882,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -883,7 +883,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 76.1173749997397,
+          "latency_ms": 84.78148099948157,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -924,7 +924,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 86.86498699898948,
+          "latency_ms": 98.22109500055376,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -965,7 +965,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 85.09998999943491,
+          "latency_ms": 61.372764999759966,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -1006,7 +1006,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.1,
           "zero_result": true,
-          "latency_ms": 90.64395099994726,
+          "latency_ms": 67.68385500072327,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -1047,7 +1047,7 @@
           "reciprocal_rank_at_5": 0.3333333333333333,
           "reciprocal_rank_at_10": 0.3333333333333333,
           "zero_result": false,
-          "latency_ms": 83.80083199881483,
+          "latency_ms": 64.88807400000951,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -1088,7 +1088,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.14285714285714285,
           "zero_result": true,
-          "latency_ms": 88.74380000088422,
+          "latency_ms": 70.47588000023097,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -1129,7 +1129,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 98.34526399936294,
+          "latency_ms": 79.94255500034342,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -1170,7 +1170,7 @@
           "reciprocal_rank_at_5": 0.5,
           "reciprocal_rank_at_10": 0.5,
           "zero_result": false,
-          "latency_ms": 84.1336390003562,
+          "latency_ms": 84.56957700036583,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -1211,7 +1211,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 67.18175700007123,
+          "latency_ms": 90.0936139996702,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -1252,7 +1252,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 68.53217699972447,
+          "latency_ms": 88.88414900047792,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -1293,7 +1293,7 @@
           "reciprocal_rank_at_5": 0.5,
           "reciprocal_rank_at_10": 0.5,
           "zero_result": false,
-          "latency_ms": 67.83456099947216,
+          "latency_ms": 103.14316999938455,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -1334,7 +1334,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 77.7401679988543,
+          "latency_ms": 87.36287499959872,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -1375,7 +1375,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 70.45916599963675,
+          "latency_ms": 85.31387499988341,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -1416,7 +1416,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 65.77701999958663,
+          "latency_ms": 93.09238100013317,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -1457,7 +1457,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 65.3808580009354,
+          "latency_ms": 83.55562799988547,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -1498,7 +1498,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 66.18706100016425,
+          "latency_ms": 87.52445500067552,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -1539,7 +1539,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 76.11116699990816,
+          "latency_ms": 85.3353269994841,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -1580,7 +1580,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 70.4882579993864,
+          "latency_ms": 227.89860299963038,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -1621,7 +1621,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 68.19365400042443,
+          "latency_ms": 113.85376900034316,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -1662,7 +1662,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 63.89788500018767,
+          "latency_ms": 71.44123499983834,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -1703,7 +1703,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 82.00440899963723,
+          "latency_ms": 78.15220599968598,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -1744,7 +1744,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 82.23439500034146,
+          "latency_ms": 89.14854700014985,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -1785,7 +1785,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 77.44418600123026,
+          "latency_ms": 78.91659899996739,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -1826,7 +1826,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 80.36027200068929,
+          "latency_ms": 71.75933799953782,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -1867,7 +1867,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 84.01924300051178,
+          "latency_ms": 79.05748399934964,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -1908,7 +1908,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 82.77926199843932,
+          "latency_ms": 90.45855500062316,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -1949,7 +1949,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 72.36192799973651,
+          "latency_ms": 85.79649999956018,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -1990,7 +1990,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 83.06387300035567,
+          "latency_ms": 72.72837799973786,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -2031,7 +2031,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 66.89710899991042,
+          "latency_ms": 68.1816450005499,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -2072,7 +2072,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 75.6520350005303,
+          "latency_ms": 82.23295599964331,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -2112,9 +2112,9 @@
         "mrr_at_10": 0.38296825396825396,
         "top1_rate": 0.28,
         "zero_result_rate": 0.46,
-        "p50_latency_ms": 2.617247000671341,
-        "p95_latency_ms": 5.942780000623316,
-        "mean_latency_ms": 3.070911760114541
+        "p50_latency_ms": 3.975282999817864,
+        "p95_latency_ms": 6.318302000181575,
+        "mean_latency_ms": 4.23482995998711
       },
       "by_kind": {
         "natural": {
@@ -2124,9 +2124,9 @@
           "mrr_at_10": 0.47805555555555557,
           "top1_rate": 0.4,
           "zero_result_rate": 0.35,
-          "p50_latency_ms": 3.4346240008744644,
-          "p95_latency_ms": 6.861551000838517,
-          "mean_latency_ms": 3.8637488500171457
+          "p50_latency_ms": 4.797591000169632,
+          "p95_latency_ms": 6.8619549992945394,
+          "mean_latency_ms": 4.784725149966107
         },
         "exact": {
           "queries": 30,
@@ -2135,9 +2135,9 @@
           "mrr_at_10": 0.31957671957671957,
           "top1_rate": 0.2,
           "zero_result_rate": 0.5333333333333333,
-          "p50_latency_ms": 2.3443310001312057,
-          "p95_latency_ms": 3.5496159998729127,
-          "mean_latency_ms": 2.5423537001794707
+          "p50_latency_ms": 3.8671820002491586,
+          "p95_latency_ms": 5.1282719996379456,
+          "mean_latency_ms": 3.8682331666677783
         }
       },
       "records": [
@@ -2153,7 +2153,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 3.2658109994372353,
+          "latency_ms": 3.2651980000082403,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -2194,7 +2194,7 @@
           "reciprocal_rank_at_5": 0.2,
           "reciprocal_rank_at_10": 0.2,
           "zero_result": false,
-          "latency_ms": 5.942780000623316,
+          "latency_ms": 4.875847999755933,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -2235,7 +2235,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 4.258564000338083,
+          "latency_ms": 3.392544999769598,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -2276,7 +2276,7 @@
           "reciprocal_rank_at_5": 0.3333333333333333,
           "reciprocal_rank_at_10": 0.3333333333333333,
           "zero_result": false,
-          "latency_ms": 3.44605400096043,
+          "latency_ms": 2.667384999767819,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -2317,7 +2317,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 3.4346240008744644,
+          "latency_ms": 2.7485360005812254,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -2358,7 +2358,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 7.737454001471633,
+          "latency_ms": 6.8619549992945394,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -2399,7 +2399,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.1111111111111111,
           "zero_result": true,
-          "latency_ms": 4.098129998965305,
+          "latency_ms": 3.4603329995661625,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -2440,7 +2440,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 6.861551000838517,
+          "latency_ms": 5.1468510000631795,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -2481,7 +2481,7 @@
           "reciprocal_rank_at_5": 0.25,
           "reciprocal_rank_at_10": 0.25,
           "zero_result": false,
-          "latency_ms": 5.2191169997968245,
+          "latency_ms": 5.221860999881756,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -2522,7 +2522,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 2.6916360002360307,
+          "latency_ms": 3.899295000337588,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -2563,7 +2563,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 3.7072499999339925,
+          "latency_ms": 6.164864000311354,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -2604,7 +2604,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 3.5816820000036387,
+          "latency_ms": 6.161149000035948,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -2645,7 +2645,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 2.966409998407471,
+          "latency_ms": 5.847147000167752,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -2686,7 +2686,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 3.6940119989594677,
+          "latency_ms": 7.780655999340524,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -2727,7 +2727,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 3.0095179990894394,
+          "latency_ms": 6.318302000181575,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -2768,7 +2768,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 2.391865999015863,
+          "latency_ms": 5.305198999849381,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -2809,7 +2809,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 2.4591180008428637,
+          "latency_ms": 3.975282999817864,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -2850,7 +2850,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 2.5721649999468355,
+          "latency_ms": 4.797591000169632,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -2891,7 +2891,7 @@
           "reciprocal_rank_at_5": 0.3333333333333333,
           "reciprocal_rank_at_10": 0.3333333333333333,
           "zero_result": false,
-          "latency_ms": 2.617247000671341,
+          "latency_ms": 3.892022000400175,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -2932,7 +2932,7 @@
           "reciprocal_rank_at_5": 0.3333333333333333,
           "reciprocal_rank_at_10": 0.3333333333333333,
           "zero_result": false,
-          "latency_ms": 3.319987999930163,
+          "latency_ms": 3.9124830000218935,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -2973,7 +2973,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.14285714285714285,
           "zero_result": true,
-          "latency_ms": 2.5202209999406477,
+          "latency_ms": 2.693098000236205,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -3014,7 +3014,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 3.6659339984908,
+          "latency_ms": 4.323287999795866,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -3055,7 +3055,7 @@
           "reciprocal_rank_at_5": 0.5,
           "reciprocal_rank_at_10": 0.5,
           "zero_result": false,
-          "latency_ms": 2.994108999700984,
+          "latency_ms": 4.340900999523001,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -3096,7 +3096,7 @@
           "reciprocal_rank_at_5": 0.5,
           "reciprocal_rank_at_10": 0.5,
           "zero_result": false,
-          "latency_ms": 2.995402999658836,
+          "latency_ms": 4.028895999908855,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -3137,7 +3137,7 @@
           "reciprocal_rank_at_5": 0.5,
           "reciprocal_rank_at_10": 0.5,
           "zero_result": false,
-          "latency_ms": 2.2155070000735577,
+          "latency_ms": 3.8358849997166544,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -3178,7 +3178,7 @@
           "reciprocal_rank_at_5": 0.5,
           "reciprocal_rank_at_10": 0.5,
           "zero_result": false,
-          "latency_ms": 3.341124000144191,
+          "latency_ms": 4.793859000528755,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -3219,7 +3219,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 3.299019999758457,
+          "latency_ms": 4.12599900027999,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -3260,7 +3260,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 3.071438000915805,
+          "latency_ms": 4.174147999947309,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -3301,7 +3301,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 3.5496159998729127,
+          "latency_ms": 4.759927000122843,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -3342,7 +3342,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 3.0557640002371045,
+          "latency_ms": 5.584628000178782,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -3383,7 +3383,7 @@
           "reciprocal_rank_at_5": 0.5,
           "reciprocal_rank_at_10": 0.5,
           "zero_result": false,
-          "latency_ms": 2.813645998685388,
+          "latency_ms": 4.273561999980302,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -3424,7 +3424,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 2.2712879999744473,
+          "latency_ms": 4.482280000047467,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -3465,7 +3465,7 @@
           "reciprocal_rank_at_5": 0.25,
           "reciprocal_rank_at_10": 0.25,
           "zero_result": false,
-          "latency_ms": 2.3624830009794096,
+          "latency_ms": 4.882692999672145,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -3506,7 +3506,7 @@
           "reciprocal_rank_at_5": 0.3333333333333333,
           "reciprocal_rank_at_10": 0.3333333333333333,
           "zero_result": false,
-          "latency_ms": 2.4719900011405116,
+          "latency_ms": 3.9335339997705887,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -3547,7 +3547,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 2.018623999902047,
+          "latency_ms": 3.8671820002491586,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -3588,7 +3588,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.1111111111111111,
           "zero_result": true,
-          "latency_ms": 2.449703000820591,
+          "latency_ms": 5.1282719996379456,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -3629,7 +3629,7 @@
           "reciprocal_rank_at_5": 0.25,
           "reciprocal_rank_at_10": 0.25,
           "zero_result": false,
-          "latency_ms": 2.2452749999501975,
+          "latency_ms": 3.6010829999213456,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -3670,7 +3670,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 2.3401849994115764,
+          "latency_ms": 3.4612919998835423,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -3711,7 +3711,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 2.3640680010430515,
+          "latency_ms": 3.011057999174227,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -3752,7 +3752,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 2.510747000997071,
+          "latency_ms": 4.3826139999509905,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -3793,7 +3793,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 2.29232600031537,
+          "latency_ms": 3.3277319998887833,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -3834,7 +3834,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 2.296034999744734,
+          "latency_ms": 2.749958999629598,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -3875,7 +3875,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 2.3443310001312057,
+          "latency_ms": 2.677972999663325,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -3916,7 +3916,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 2.254420000099344,
+          "latency_ms": 2.597998000055668,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -3957,7 +3957,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 2.2858580014144536,
+          "latency_ms": 3.3070850004151,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -3998,7 +3998,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 2.124902999639744,
+          "latency_ms": 3.495225000733626,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -4039,7 +4039,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 2.0319520008342806,
+          "latency_ms": 4.255118999935803,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -4080,7 +4080,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 2.0538870012387633,
+          "latency_ms": 3.6394580001797294,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -4121,7 +4121,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 2.026508000199101,
+          "latency_ms": 2.7552440005820245,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -4162,7 +4162,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 2.004246000069543,
+          "latency_ms": 3.5570030004237196,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -4202,9 +4202,9 @@
         "mrr_at_10": 0.39743650793650787,
         "top1_rate": 0.32,
         "zero_result_rate": 0.48,
-        "p50_latency_ms": 89.5183900011034,
-        "p95_latency_ms": 98.99042699908023,
-        "mean_latency_ms": 88.52661842011003
+        "p50_latency_ms": 101.22597300050984,
+        "p95_latency_ms": 208.71786099996825,
+        "mean_latency_ms": 114.38916298007825
       },
       "by_kind": {
         "natural": {
@@ -4214,9 +4214,9 @@
           "mrr_at_10": 0.5762499999999999,
           "top1_rate": 0.5,
           "zero_result_rate": 0.25,
-          "p50_latency_ms": 87.20828100013023,
-          "p95_latency_ms": 97.3066269998526,
-          "mean_latency_ms": 86.68844355024703
+          "p50_latency_ms": 101.11110900015774,
+          "p95_latency_ms": 153.47811399988132,
+          "mean_latency_ms": 111.87461550011903
         },
         "exact": {
           "queries": 30,
@@ -4225,9 +4225,9 @@
           "mrr_at_10": 0.27822751322751316,
           "top1_rate": 0.2,
           "zero_result_rate": 0.6333333333333333,
-          "p50_latency_ms": 89.91000299829466,
-          "p95_latency_ms": 99.74570899976243,
-          "mean_latency_ms": 89.75206833335203
+          "p50_latency_ms": 101.28495699973428,
+          "p95_latency_ms": 208.71786099996825,
+          "mean_latency_ms": 116.06552796671774
         }
       },
       "records": [
@@ -4243,7 +4243,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.16666666666666666,
           "zero_result": true,
-          "latency_ms": 91.26637699955609,
+          "latency_ms": 115.60481400010758,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -4284,7 +4284,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 86.36261200081208,
+          "latency_ms": 110.70507800013729,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -4325,7 +4325,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 91.64305200101808,
+          "latency_ms": 153.47811399988132,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -4366,7 +4366,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 88.08513199983281,
+          "latency_ms": 116.3821630007078,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -4407,7 +4407,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 72.73446100043657,
+          "latency_ms": 89.25093100060622,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -4448,7 +4448,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 87.01320699947246,
+          "latency_ms": 101.22597300050984,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -4489,7 +4489,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.125,
           "zero_result": true,
-          "latency_ms": 74.85077300043486,
+          "latency_ms": 81.8494439999995,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -4530,7 +4530,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 88.50253099990368,
+          "latency_ms": 96.04346300056932,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -4571,7 +4571,7 @@
           "reciprocal_rank_at_5": 0.3333333333333333,
           "reciprocal_rank_at_10": 0.3333333333333333,
           "zero_result": false,
-          "latency_ms": 87.20828100013023,
+          "latency_ms": 133.79946700024448,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -4612,7 +4612,7 @@
           "reciprocal_rank_at_5": 0.2,
           "reciprocal_rank_at_10": 0.2,
           "zero_result": false,
-          "latency_ms": 76.954468000622,
+          "latency_ms": 101.11110900015774,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -4653,7 +4653,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 75.10624800124788,
+          "latency_ms": 77.70977700056392,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -4694,7 +4694,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 84.12937100001727,
+          "latency_ms": 75.54209000045375,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -4735,7 +4735,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 77.82613299968943,
+          "latency_ms": 98.4463639997557,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -4776,7 +4776,7 @@
           "reciprocal_rank_at_5": 0.25,
           "reciprocal_rank_at_10": 0.25,
           "zero_result": false,
-          "latency_ms": 97.3066269998526,
+          "latency_ms": 92.47070799938228,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -4817,7 +4817,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 90.66476100088039,
+          "latency_ms": 116.89296900021873,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -4858,7 +4858,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 93.0189459995745,
+          "latency_ms": 80.28463799928431,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -4899,7 +4899,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 96.91350100001728,
+          "latency_ms": 82.47538599971449,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -4940,7 +4940,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 97.4357980012428,
+          "latency_ms": 105.15545699945505,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -4981,7 +4981,7 @@
           "reciprocal_rank_at_5": 0.2,
           "reciprocal_rank_at_10": 0.2,
           "zero_result": false,
-          "latency_ms": 91.16166199964937,
+          "latency_ms": 299.20763700010866,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -5022,7 +5022,7 @@
           "reciprocal_rank_at_5": 0.25,
           "reciprocal_rank_at_10": 0.25,
           "zero_result": false,
-          "latency_ms": 85.58493000055023,
+          "latency_ms": 109.85672800052271,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -5063,7 +5063,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.14285714285714285,
           "zero_result": true,
-          "latency_ms": 73.99426299889456,
+          "latency_ms": 152.38759400017443,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -5104,7 +5104,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 73.00334499996097,
+          "latency_ms": 128.6875140003758,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -5145,7 +5145,7 @@
           "reciprocal_rank_at_5": 0.25,
           "reciprocal_rank_at_10": 0.25,
           "zero_result": false,
-          "latency_ms": 89.90988900040975,
+          "latency_ms": 208.71786099996825,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -5186,7 +5186,7 @@
           "reciprocal_rank_at_5": 0.5,
           "reciprocal_rank_at_10": 0.5,
           "zero_result": false,
-          "latency_ms": 95.00198400019144,
+          "latency_ms": 89.20278900041012,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -5227,7 +5227,7 @@
           "reciprocal_rank_at_5": 0.5,
           "reciprocal_rank_at_10": 0.5,
           "zero_result": false,
-          "latency_ms": 94.98843800065515,
+          "latency_ms": 107.90376800014201,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -5268,7 +5268,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 78.36252200104354,
+          "latency_ms": 317.3281199997291,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -5309,7 +5309,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 97.4579529993207,
+          "latency_ms": 166.35911100001977,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -5350,7 +5350,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 88.32425299988245,
+          "latency_ms": 82.04216200010706,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -5391,7 +5391,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 102.28808899955766,
+          "latency_ms": 86.68231200044829,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -5432,7 +5432,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 83.54990199950407,
+          "latency_ms": 102.95486399991205,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -5473,7 +5473,7 @@
           "reciprocal_rank_at_5": 0.5,
           "reciprocal_rank_at_10": 0.5,
           "zero_result": false,
-          "latency_ms": 89.91000299829466,
+          "latency_ms": 93.59785099968576,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -5514,7 +5514,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 96.90037600012147,
+          "latency_ms": 88.03603700016538,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -5555,7 +5555,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.1111111111111111,
           "zero_result": true,
-          "latency_ms": 98.99042699908023,
+          "latency_ms": 124.76256599984481,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -5596,7 +5596,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.14285714285714285,
           "zero_result": true,
-          "latency_ms": 84.90219200029969,
+          "latency_ms": 101.28495699973428,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -5637,7 +5637,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 89.41429599872208,
+          "latency_ms": 130.02021700049227,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -5678,7 +5678,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 91.88433200142754,
+          "latency_ms": 102.08961199987243,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -5719,7 +5719,7 @@
           "reciprocal_rank_at_5": 0.2,
           "reciprocal_rank_at_10": 0.2,
           "zero_result": false,
-          "latency_ms": 88.12006800144445,
+          "latency_ms": 100.54808600034448,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -5760,7 +5760,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 97.11029900063295,
+          "latency_ms": 106.0016600004019,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -5801,7 +5801,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 99.74570899976243,
+          "latency_ms": 100.47461300018767,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -5842,7 +5842,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 94.72180299962929,
+          "latency_ms": 86.07213699997374,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -5883,7 +5883,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 87.32540500022878,
+          "latency_ms": 82.76101399951585,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -5924,7 +5924,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 93.61880100004782,
+          "latency_ms": 90.67337499982386,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -5965,7 +5965,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 76.12487400001555,
+          "latency_ms": 103.05424299986043,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -6006,7 +6006,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 92.01159499934874,
+          "latency_ms": 94.35144600047352,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -6047,7 +6047,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 90.15659600117942,
+          "latency_ms": 91.1579730000085,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -6088,7 +6088,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 84.69424400027492,
+          "latency_ms": 94.62397999959649,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -6129,7 +6129,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 86.47664099953545,
+          "latency_ms": 83.0417959996339,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -6170,7 +6170,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 89.5183900011034,
+          "latency_ms": 109.90319400025328,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -6211,7 +6211,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 92.16350700080511,
+          "latency_ms": 142.709830000058,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -6252,7 +6252,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 91.89185399918642,
+          "latency_ms": 114.53515700031858,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -6292,9 +6292,9 @@
         "mrr_at_10": 0.456,
         "top1_rate": 0.36,
         "zero_result_rate": 0.42,
-        "p50_latency_ms": 1673.0321929990168,
-        "p95_latency_ms": 2040.2069660012785,
-        "mean_latency_ms": 1725.867099120078
+        "p50_latency_ms": 1779.8544919996857,
+        "p95_latency_ms": 2775.159005000205,
+        "mean_latency_ms": 1923.006166400046
       },
       "by_kind": {
         "natural": {
@@ -6304,9 +6304,9 @@
           "mrr_at_10": 0.6275000000000001,
           "top1_rate": 0.55,
           "zero_result_rate": 0.25,
-          "p50_latency_ms": 1686.1935960005212,
-          "p95_latency_ms": 1943.5821890001534,
-          "mean_latency_ms": 1750.8954842501225
+          "p50_latency_ms": 1779.8544919996857,
+          "p95_latency_ms": 2775.159005000205,
+          "mean_latency_ms": 2042.7810931000295
         },
         "exact": {
           "queries": 30,
@@ -6315,9 +6315,9 @@
           "mrr_at_10": 0.3416666666666666,
           "top1_rate": 0.23333333333333334,
           "zero_result_rate": 0.5333333333333333,
-          "p50_latency_ms": 1648.35469800164,
-          "p95_latency_ms": 2145.296048000091,
-          "mean_latency_ms": 1709.1815090333814
+          "p50_latency_ms": 1746.7604439998468,
+          "p95_latency_ms": 2244.4744960002936,
+          "mean_latency_ms": 1843.1562152667236
         }
       },
       "records": [
@@ -6333,7 +6333,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 1613.2753399997455,
+          "latency_ms": 1706.568124000114,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -6374,7 +6374,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 1826.1028910001187,
+          "latency_ms": 1975.5180309994103,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -6415,7 +6415,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 1943.5821890001534,
+          "latency_ms": 2128.187731000253,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -6456,7 +6456,7 @@
           "reciprocal_rank_at_5": 0.5,
           "reciprocal_rank_at_10": 0.5,
           "zero_result": false,
-          "latency_ms": 1625.2620769992063,
+          "latency_ms": 1770.0459340003363,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -6497,7 +6497,7 @@
           "reciprocal_rank_at_5": 0.5,
           "reciprocal_rank_at_10": 0.5,
           "zero_result": false,
-          "latency_ms": 1653.2287700010784,
+          "latency_ms": 2347.3515440000483,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -6538,7 +6538,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 1646.039990000645,
+          "latency_ms": 2775.159005000205,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -6579,7 +6579,7 @@
           "reciprocal_rank_at_5": 0.2,
           "reciprocal_rank_at_10": 0.2,
           "zero_result": false,
-          "latency_ms": 1724.353167001027,
+          "latency_ms": 2625.897096000699,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -6620,7 +6620,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 1867.6682810000784,
+          "latency_ms": 2060.9337939995385,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -6661,7 +6661,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.1,
           "zero_result": true,
-          "latency_ms": 2040.2069660012785,
+          "latency_ms": 2402.7857479995873,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -6702,7 +6702,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 1847.1482879995165,
+          "latency_ms": 2890.3772040002877,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -6743,7 +6743,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 1752.884122000978,
+          "latency_ms": 2662.3816420005824,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -6784,7 +6784,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 1686.1935960005212,
+          "latency_ms": 1753.3962529996643,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -6825,7 +6825,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 1587.2419139996055,
+          "latency_ms": 1765.5031100002816,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -6866,7 +6866,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 1673.0321929990168,
+          "latency_ms": 1779.8544919996857,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -6907,7 +6907,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 1674.7342580001714,
+          "latency_ms": 1738.4325830007583,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -6948,7 +6948,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 1615.016215999276,
+          "latency_ms": 1860.0815859999784,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -6989,7 +6989,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 1920.2451189994463,
+          "latency_ms": 1655.0150049997683,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -7030,7 +7030,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 1650.0670890000038,
+          "latency_ms": 1629.9102639995908,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -7071,7 +7071,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 1827.1889490006288,
+          "latency_ms": 1651.796168999681,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -7112,7 +7112,7 @@
           "reciprocal_rank_at_5": 0.25,
           "reciprocal_rank_at_10": 0.25,
           "zero_result": false,
-          "latency_ms": 1844.438269999955,
+          "latency_ms": 1676.4265470001192,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -7153,7 +7153,7 @@
           "reciprocal_rank_at_5": 0.3333333333333333,
           "reciprocal_rank_at_10": 0.3333333333333333,
           "zero_result": false,
-          "latency_ms": 1648.35469800164,
+          "latency_ms": 2225.2754549999736,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -7194,7 +7194,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 1677.417670000068,
+          "latency_ms": 1858.1687859996237,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -7235,7 +7235,7 @@
           "reciprocal_rank_at_5": 0.5,
           "reciprocal_rank_at_10": 0.5,
           "zero_result": false,
-          "latency_ms": 1714.7658430003503,
+          "latency_ms": 1792.2212819994456,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -7276,7 +7276,7 @@
           "reciprocal_rank_at_5": 0.5,
           "reciprocal_rank_at_10": 0.5,
           "zero_result": false,
-          "latency_ms": 1939.5016809994559,
+          "latency_ms": 1813.5348810001233,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -7317,7 +7317,7 @@
           "reciprocal_rank_at_5": 0.5,
           "reciprocal_rank_at_10": 0.5,
           "zero_result": false,
-          "latency_ms": 2297.6882319999277,
+          "latency_ms": 1632.4215000004187,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -7358,7 +7358,7 @@
           "reciprocal_rank_at_5": 0.5,
           "reciprocal_rank_at_10": 0.5,
           "zero_result": false,
-          "latency_ms": 1695.4286050004157,
+          "latency_ms": 1825.4486329997235,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -7399,7 +7399,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 1997.4816940011806,
+          "latency_ms": 2011.5196560000186,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -7440,7 +7440,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 1702.8323490012554,
+          "latency_ms": 1663.7585380003657,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -7481,7 +7481,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 1664.3053489988233,
+          "latency_ms": 1737.3405709995495,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -7522,7 +7522,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 1646.855916000277,
+          "latency_ms": 2143.3378199999424,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -7563,7 +7563,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 1624.7053730003245,
+          "latency_ms": 1671.4304139995875,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -7604,7 +7604,7 @@
           "reciprocal_rank_at_5": 0.25,
           "reciprocal_rank_at_10": 0.25,
           "zero_result": false,
-          "latency_ms": 1629.7637129991926,
+          "latency_ms": 1994.997341999806,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -7645,7 +7645,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.16666666666666666,
           "zero_result": true,
-          "latency_ms": 1624.90007300039,
+          "latency_ms": 1681.845775000511,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -7686,7 +7686,7 @@
           "reciprocal_rank_at_5": 0.5,
           "reciprocal_rank_at_10": 0.5,
           "zero_result": false,
-          "latency_ms": 1697.1560219990351,
+          "latency_ms": 1891.1239419994672,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -7727,7 +7727,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 1541.6467920003925,
+          "latency_ms": 1967.2827090007559,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -7768,7 +7768,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 1555.1305400003912,
+          "latency_ms": 2069.913571000143,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -7809,7 +7809,7 @@
           "reciprocal_rank_at_5": 1.0,
           "reciprocal_rank_at_10": 1.0,
           "zero_result": false,
-          "latency_ms": 1614.850498001033,
+          "latency_ms": 2846.840961000453,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -7850,7 +7850,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 2145.296048000091,
+          "latency_ms": 2244.4744960002936,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -7891,7 +7891,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 1652.0324739994976,
+          "latency_ms": 1599.655852000069,
           "top_hits": [
             {
               "source": "NIST.AI.100-1.pdf",
@@ -7932,7 +7932,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 1793.3817879984417,
+          "latency_ms": 1642.8528719998212,
           "top_hits": [
             {
               "source": "NIST.AI.600-1.pdf",
@@ -7973,7 +7973,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 1570.1360300008673,
+          "latency_ms": 1623.5183230000985,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -8014,7 +8014,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 1561.1614600002213,
+          "latency_ms": 1636.5465990002122,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -8055,7 +8055,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 1685.4705769983411,
+          "latency_ms": 1603.3818890000475,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -8096,7 +8096,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 1512.1495080002205,
+          "latency_ms": 1683.4157040002538,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -8137,7 +8137,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 1580.492349999986,
+          "latency_ms": 1641.5586940001958,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -8178,7 +8178,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 1898.661560999244,
+          "latency_ms": 1648.3282279996274,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -8219,7 +8219,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 1614.3474520013115,
+          "latency_ms": 1746.7604439998468,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -8260,7 +8260,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 1518.7317689997144,
+          "latency_ms": 1653.7964710005326,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -8301,7 +8301,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 1929.3192959994485,
+          "latency_ms": 1888.0834800002049,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",
@@ -8342,7 +8342,7 @@
           "reciprocal_rank_at_5": 0.0,
           "reciprocal_rank_at_10": 0.0,
           "zero_result": true,
-          "latency_ms": 1541.4799099999072,
+          "latency_ms": 1855.8515700005955,
           "top_hits": [
             {
               "source": "AI_RMF_Playbook.pdf",

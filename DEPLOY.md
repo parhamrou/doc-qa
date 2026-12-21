@@ -25,7 +25,11 @@ git push -u origin main
    GEMINI_API_KEY = "your-google-ai-studio-key"
    LLM_PROVIDER = "gemini"
    LLM_MODEL = "gemini-3.1-flash-lite"
+   RETRIEVAL_MODE = "hybrid"
    ```
+
+   `RETRIEVAL_MODE` is optional (`dense`, `hybrid` or `hybrid_rerank`); `REFUSAL_SCORE_THRESHOLD` overrides the
+   calibrated per-mode refusal gate.
 
 3. Deploy. First load downloads the embedding model (~130 MB) and may take 30-60 s; the committed `demo_index/`
    avoids rebuilding the corpus index.
@@ -36,7 +40,8 @@ If Streamlit Cloud runs out of memory or takes too long to install `torch`/`stre
 
 1. Create a new Space → SDK **Streamlit** → hardware **CPU basic** (free).
 2. Push this repo to the Space repo (or upload the files), add the same secrets in **Settings → Variables and secrets**:
-   `GEMINI_API_KEY`, `LLM_PROVIDER=gemini`, `LLM_MODEL=gemini-3.1-flash-lite`.
+   `GEMINI_API_KEY`, `LLM_PROVIDER=gemini`, `LLM_MODEL=gemini-3.1-flash-lite` (optional: `RETRIEVAL_MODE`,
+  `REFUSAL_SCORE_THRESHOLD`).
 3. The Space runs `app.py` automatically; `requirements.txt` installs the dependencies.
 
 ## Notes
@@ -47,4 +52,4 @@ If Streamlit Cloud runs out of memory or takes too long to install `torch`/`stre
   free-tier key.
 - After deployment, add the URL to `README.md` and the CV/tracker, and run a smoke test:
   "What are the characteristics of trustworthy AI?" should answer with a citation to `NIST.AI.100-1.pdf, p. 17`;
-  "What is the capital of France?" should return `I don't know.` with reason `distance_threshold`.
+  "What is the capital of France?" should return `I don't know.` with reason `score_threshold`.
