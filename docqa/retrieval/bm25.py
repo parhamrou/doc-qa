@@ -6,6 +6,7 @@ import re
 from rank_bm25 import BM25Okapi
 
 from docqa.ingest.chunk import Chunk
+from docqa.retrieval import toc
 from docqa.retrieval.base import RetrievalHit
 
 _TOKEN_PATTERN = re.compile(r"[a-z0-9]+(?:[.\-][a-z0-9]+)*")
@@ -17,10 +18,11 @@ def tokenize(text: str) -> list[str]:
 
 
 class BM25Retriever:
-    """Ranks the chunks with BM25Okapi over lowercase word and number tokens."""
+    """Ranks chunks with BM25Okapi over lowercase word/number tokens, skipping TOC pages by default."""
 
-    def __init__(self, chunks: collections.abc.Sequence[Chunk]) -> None:
-        self._chunks = list(chunks)
+    def __init__(self, chunks: collections.abc.Sequence[Chunk], exclude_toc: bool = True) -> None:
+        all_chunks = list(chunks)
+        self._chunks = toc.exclude_toc_chunks(all_chunks) if exclude_toc else all_chunks
         tokenized = [tokenize(chunk.text) for chunk in self._chunks]
         self._bm25 = BM25Okapi(tokenized) if any(tokenized) else None
 

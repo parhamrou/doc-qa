@@ -39,6 +39,23 @@ class BM25RetrieverTest(absl.testing.absltest.TestCase):
         self.assertTrue(hits)
         self.assertEqual({hit.source for hit in hits}, {"a.pdf"})
 
+    def test_excludes_toc_pages_by_default_and_can_include_them(self) -> None:
+        toc_chunk = Chunk(
+            source="toc.pdf",
+            page=2,
+            index=0,
+            text="\n".join(f"GOVERN 1.{index} ....... {index}" for index in range(1, 6)),
+        )
+        content = Chunk(source="a.pdf", page=1, index=0, text="Policies and procedures are documented.")
+        filler = [
+            Chunk(source="b.pdf", page=1, index=0, text="Unrelated statement one."),
+            Chunk(source="c.pdf", page=1, index=0, text="Unrelated statement two."),
+        ]
+
+        self.assertEqual(bm25.BM25Retriever([content, *filler, toc_chunk]).retrieve("GOVERN 1.4", k=5), [])
+        included = bm25.BM25Retriever([content, *filler, toc_chunk], exclude_toc=False).retrieve("GOVERN 1.4", k=5)
+        self.assertEqual([hit.source for hit in included], ["toc.pdf"])
+
     def test_empty_corpus_and_invalid_arguments(self) -> None:
         self.assertEqual(bm25.BM25Retriever([]).retrieve("anything", k=3), [])
         with self.assertRaises(ValueError):
