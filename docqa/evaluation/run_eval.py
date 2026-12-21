@@ -55,6 +55,11 @@ retrieval_mode = absl.flags.DEFINE_string(
     default=None,
     help="dense, hybrid or hybrid_rerank; defaults to RETRIEVAL_MODE or the project default.",
 )
+fixed_threshold = absl.flags.DEFINE_float(
+    name="fixed_threshold",
+    default=None,
+    help="Skip calibration and use this score threshold (required when evaluating a held-out question file).",
+)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -269,6 +274,9 @@ def _format_summary(payload: dict) -> str:
         (
             "- Refusal thresholds calibrated on this same small dev set (see README caveats); "
             "latency and costs are for answered queries unless noted."
+            if payload.get("threshold_source") == "calibrated"
+            else f"- Refusal threshold fixed at {payload['fixed_threshold']} (not calibrated on these questions); "
+            "latency and costs are for answered queries unless noted."
         ),
         "",
         (
@@ -349,6 +357,8 @@ def main(argv: list[str]) -> None:
     payload: dict = {
         "embedding_model": text_embedder.model_name,
         "retrieval_mode": mode,
+        "threshold_source": "calibrated" if fixed_threshold.value is None else "fixed",
+        "fixed_threshold": fixed_threshold.value,
         "provider": chat_model.provider,
         "judge_model": chat_model.model,
         "k": k.value,
@@ -371,8 +381,11 @@ def main(argv: list[str]) -> None:
             reranker=shared_reranker,
         )
         scores = [refusal_metrics.score_question(retriever, item, k.value) for item in loaded_questions]
-        metrics_list = refusal_metrics.sweep(scores, list(config.DEFAULT_THRESHOLD_GRIDS[mode]))
-        best = refusal_metrics.choose_threshold(metrics_list)
+        if fixed_threshold.value is not None:
+            best = refusal_metrics.threshold_metrics(scores, fixed_threshold.value)
+        else:
+            metrics_list = refusal_metrics.sweep(scores, list(config.DEFAULT_THRESHOLD_GRIDS[mode]))
+            best = refusal_metrics.choose_threshold(metrics_list)
         answerer = answer.Answerer(
             retriever,
             chat_model,

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "h01",
+    "question": "Why can AI risks be difficult to measure according to the AI RMF?",
+    "answer": "AI risks or failures that are not well-defined or adequately understood are difficult to measure quantitatively or qualitatively, and an inability to measure them does not imply that the system poses high or low risk. Challenges include risks from third-party software, hardware, and data, and mismatches between the risk metrics or methodologies used by developers and those used by deployers or operators.",
+    "answerable": true,
+    "source": "NIST.AI.100-1.pdf",
+    "page": 10
+  },
+  {
+    "id": "h02",
+    "question": "How does the AI RMF define risk tolerance?",
+    "answer": "Risk tolerance refers to the organization's or AI actor's readiness to bear risk in order to achieve its objectives. It can be influenced by legal or regulatory requirements, is highly contextual and application- and use-case-specific, and is not prescribed by the AI RMF.",
+    "answerable": true,
+    "source": "NIST.AI.100-1.pdf",
+    "page": 12
+  },
+  {
+    "id": "h03",
+    "question": "How does the AI RMF describe the Safe characteristic of trustworthy AI?",
+    "answer": "AI systems should not, under defined conditions, lead to a state in which human life, health, property, or the environment is endangered. Safe operation is improved through responsible design, development, and deployment practices; clear information to deployers on responsible use; responsible decision-making by deployers and end users; and explanations and documentation of risks based on empirical evidence of incidents.",
+    "answerable": true,
+    "source": "NIST.AI.100-1.pdf",
+    "page": 19
+  },
+  {
+    "id": "h04",
+    "question": "What attributes does the AI RMF strive for according to Appendix D?",
+    "answer": "It strives to be risk-based, resource-efficient, pro-innovation, and voluntary; consensus-driven and developed through an open, transparent process; written in clear, plain language for a broad audience; a provider of common language, taxonomy, terminology, definitions, and metrics for AI risk; easily usable and aligned with broader risk management; and useful across a wide range of perspectives and sectors.",
+    "answerable": true,
+    "source": "NIST.AI.100-1.pdf",
+    "page": 47
+  },
+  {
+    "id": "h05",
+    "question": "What risks does the Generative AI Profile's Human-AI Configuration category describe?",
+    "answer": "It describes risks from misconfigurations and poor interactions between a GAI system and the humans interacting with it: humans may be unnecessarily averse to GAI, or may over-rely on it or unjustifiably perceive its content as higher quality (automation bias), and emotional entanglement may cause negative psychological impacts.",
+    "answerable": true,
+    "source": "NIST.AI.600-1.pdf",
+    "page": 13
+  },
+  {
+    "id": "h06",
+    "question": "What does the Generative AI Profile's Information Integrity risk cover?",
+    "answer": "GAI can ease the unintentional production or dissemination of false, inaccurate, or misleading content (misinformation) and the deliberate production of disinformation at scale, including realistic deepfakes and targeted content, which can erode public trust in valid evidence and information.",
+    "answerable": true,
+    "source": "NIST.AI.600-1.pdf",
+    "page": 14
+  },
+  {
+    "id": "h07",
+    "question": "What are the two primary information security risks GAI systems present according to the Generative AI Profile?",
+    "answer": "GAI could discover or enable new cybersecurity risks by lowering barriers to or easing automated exercise of offensive capabilities such as hacking, malware, and phishing; and it expands the attack surface because GAI systems themselves are vulnerable to attacks such as prompt injection or data poisoning. Security also includes availability and the integrity and confidentiality of GAI code, training data, and model weights.",
+    "answerable": true,
+    "source": "NIST.AI.600-1.pdf",
+    "page": 14
+  },
+  {
+    "id": "h08",
+    "question": "What intellectual property risks does the Generative AI Profile identify for GAI systems?",
+    "answer": "Intellectual property risks can arise where use of copyrighted works is not fair use under the fair use doctrine; if training data included copyrighted material, outputs showing training-data memorization could infringe copyright, and the status of generated content that is similar to but does not strictly copy protected work is still being debated. Related discussions concern use or emulation of personal identity, likeness, or voice without permission.",
+    "answerable": true,
+    "source": "NIST.AI.600-1.pdf",
+    "page": 15
+  },
+  {
+    "id": "h09",
+    "question": "What does the AI RMF Playbook's GOVERN 2.2 subcategory require?",
+    "answer": "The organization's personnel and partners receive AI risk management training to enable them to perform their duties and responsibilities consistent with related policies, procedures, and agreements.",
+    "answerable": true,
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 19
+  },
+  {
+    "id": "h10",
+    "question": "What does the AI RMF Playbook's MAP 1.1 subcategory call for?",
+    "answer": "The intended purpose, potentially beneficial uses, context-specific laws, norms and expectations, and prospective settings in which the AI system will be deployed are understood and documented, including users and their expectations, potential positive and negative impacts, assumptions and limitations, and use risks across the lifecycle.",
+    "answerable": true,
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 62
+  },
+  {
+    "id": "h11",
+    "question": "What does the AI RMF Playbook's MEASURE 2.3 subcategory say about performance or assurance criteria?",
+    "answer": "AI system performance or assurance criteria are measured qualitatively or quantitatively and demonstrated for conditions similar to deployment setting(s), and the measures are documented.",
+    "answerable": true,
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 107
+  },
+  {
+    "id": "h12",
+    "question": "What does the AI RMF Playbook's MANAGE 3.1 subcategory cover?",
+    "answer": "AI risks and benefits from third-party resources are regularly monitored, and risk controls are applied and documented.",
+    "answerable": true,
+    "source": "AI_RMF_Playbook.pdf",
+    "page": 54
+  },
+  {
+    "id": "hu01",
+    "question": "Who painted the Mona Lisa?",
+    "answer": null,
+    "answerable": false,
+    "source": null,
+    "page": null
+  },
+  {
+    "id": "hu02",
+    "question": "What is the speed of light in a vacuum in meters per second?",
+    "answer": null,
+    "answerable": false,
+    "source": null,
+    "page": null
+  },
+  {
+    "id": "hu03",
+    "question": "Which football club won the 2024 UEFA Champions League?",
+    "answer": null,
+    "answerable": false,
+    "source": null,
+    "page": null
+  },
+  {
+    "id": "hu04",
+    "question": "What does the NIST AI RMF say about federated learning?",
+    "answer": null,
+    "answerable": false,
+    "source": null,
+    "page": null
+  },
+  {
+    "id": "hu05",
+    "question": "What does the NIST AI RMF say about blockchain consensus mechanisms?",
+    "answer": null,
+    "answerable": false,
+    "source": null,
+    "page": null
+  },
+  {
+    "id": "hu06",
+    "question": "What is the tallest mountain on Earth?",
+    "answer": null,
+    "answerable": false,
+    "source": null,
+    "page": null
+  }
+]
