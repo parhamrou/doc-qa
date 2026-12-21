@@ -1,0 +1,969 @@
+{
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "retrieval_mode": "hybrid",
+  "threshold_source": "fixed",
+  "fixed_threshold": 0.65,
+  "provider": "gemini",
+  "judge_model": "gemini-3.1-flash-lite",
+  "k": 4,
+  "max_context_tokens": 2000,
+  "questions_total": 18,
+  "answerable_total": 12,
+  "unanswerable_total": 6,
+  "configs": {
+    "300": {
+      "overlap": 45,
+      "chunks": 640,
+      "threshold": 0.65,
+      "threshold_metrics": {
+        "threshold": 0.65,
+        "answerable_total": 12,
+        "false_refusals": 0,
+        "unanswerable_total": 6,
+        "unanswerable_refused": 4,
+        "balanced_accuracy": 0.8333333333333333
+      },
+      "aggregate": {
+        "answerable_total": 12,
+        "unanswerable_total": 6,
+        "answered_answerable": 6,
+        "false_refusals": 6,
+        "gate_false_refusals": 0,
+        "model_refusals_answerable": 6,
+        "out_of_scope_refused": 6,
+        "out_of_scope_gate_refused": 4,
+        "out_of_scope_model_refused": 2,
+        "hit_at_k_rate": 0.4166666666666667,
+        "top1_rate": 0.3333333333333333,
+        "judged_count": 6,
+        "judge_errors": 0,
+        "faithfulness_mean": 5.0,
+        "answer_relevance_mean": 4.333333333333333,
+        "correctness_mean": 4.166666666666667,
+        "valid_citations": 10,
+        "invalid_citations": 0,
+        "uncited_answers": 0,
+        "mean_total_latency_seconds": 2.1179463625000303,
+        "p95_total_latency_seconds": 3.683222814000146,
+        "mean_llm_latency_seconds": 1.9791736989999056,
+        "mean_input_tokens": 1272.0,
+        "mean_output_tokens": 175.16666666666666,
+        "mean_cost_usd": 0.0
+      },
+      "records": [
+        {
+          "id": "h01",
+          "question": "Why can AI risks be difficult to measure according to the AI RMF?",
+          "answerable": true,
+          "hit_at_k": true,
+          "top1_correct": true,
+          "top1_score": 0.8048615455627441,
+          "top1_source": "NIST.AI.100-1.pdf",
+          "top1_page": 10,
+          "gate_refused": false,
+          "refused": false,
+          "refusal_reason": null,
+          "answer": "AI risks can be difficult to measure because they may not be well-defined or adequately understood [NIST.AI.100-1.pdf, p. 10]. Additionally, measurement can be complicated by:\n\n*   **Third-party factors:** Risks may emerge from third-party data, software, or hardware, and how these are integrated or used [NIST.AI.100-1.pdf, p. 10].\n*   **Methodological misalignment:** There may be a lack of alignment between the risk metrics or methodologies used by the organizations that develop AI systems and those that deploy or operate them [NIST.AI.100-1.pdf, p. 10].\n*   **Transparency issues:** Organizations developing AI systems may not be transparent about the risk metrics or methodologies they employ [NIST.AI.100-1.pdf, p. 10].\n*   **Loss of context:** In data-driven approaches, representing complex human phenomena with mathematical models can remove necessary context, making it difficult to understand impacts [NIST.AI.100-1.pdf, p. 45].",
+          "citations": [
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 10
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 45
+            }
+          ],
+          "invalid_citations": [],
+          "used": [
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 10,
+              "index": 0,
+              "score": 0.030776515151515152
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 14,
+              "index": 0,
+              "score": 0.0304147465437788
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 45,
+              "index": 0,
+              "score": 0.030158730158730156
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 47,
+              "index": 0,
+              "score": 0.02946912242686891
+            }
+          ],
+          "judge": {
+            "faithfulness": 5.0,
+            "answer_relevance": 5.0,
+            "correctness": 5.0,
+            "reason": "The system answer accurately synthesizes the information from the provided context and includes relevant details from both the primary section on risk measurement and the appendix."
+          },
+          "latency": {
+            "total_seconds": 1.7796722250004677,
+            "llm_seconds": 1.4458894999997938
+          },
+          "tokens": {
+            "input": 1386,
+            "output": 247
+          },
+          "cost_usd": 0.0
+        },
+        {
+          "id": "h02",
+          "question": "How does the AI RMF define risk tolerance?",
+          "answerable": true,
+          "hit_at_k": true,
+          "top1_correct": true,
+          "top1_score": 0.887349545955658,
+          "top1_source": "NIST.AI.100-1.pdf",
+          "top1_page": 12,
+          "gate_refused": false,
+          "refused": false,
+          "refusal_reason": null,
+          "answer": "The AI RMF defines risk tolerance as an organization\u2019s or AI actor\u2019s readiness to bear risk in order to achieve its objectives [NIST.AI.100-1.pdf, p. 12].",
+          "citations": [
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 12
+            }
+          ],
+          "invalid_citations": [],
+          "used": [
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 12,
+              "index": 0,
+              "score": 0.03252247488101534
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 12,
+              "index": 1,
+              "score": 0.0315136476426799
+            },
+            {
+              "source": "NIST.AI.600-1.pdf",
+              "page": 5,
+              "index": 0,
+              "score": 0.03125
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 4,
+              "index": 0,
+              "score": 0.02715098147128967
+            }
+          ],
+          "judge": {
+            "faithfulness": 5.0,
+            "answer_relevance": 3.0,
+            "correctness": 3.0,
+            "reason": "The system answer is accurate but incomplete, as it omits key details provided in the context such as the fact that risk tolerance is contextual and not prescribed by the AI RMF."
+          },
+          "latency": {
+            "total_seconds": 1.637107345000004,
+            "llm_seconds": 1.537048995999612
+          },
+          "tokens": {
+            "input": 1440,
+            "output": 47
+          },
+          "cost_usd": 0.0
+        },
+        {
+          "id": "h03",
+          "question": "How does the AI RMF describe the Safe characteristic of trustworthy AI?",
+          "answerable": true,
+          "hit_at_k": false,
+          "top1_correct": false,
+          "top1_score": 0.8182936906814575,
+          "top1_source": "NIST.AI.100-1.pdf",
+          "top1_page": 17,
+          "gate_refused": false,
+          "refused": true,
+          "refusal_reason": "model",
+          "answer": "I don't know.",
+          "citations": [],
+          "invalid_citations": [],
+          "used": [
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 17,
+              "index": 0,
+              "score": 0.03200204813108039
+            },
+            {
+              "source": "NIST.AI.600-1.pdf",
+              "page": 5,
+              "index": 0,
+              "score": 0.031754032258064516
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 8,
+              "index": 0,
+              "score": 0.030309988518943745
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 7,
+              "index": 2,
+              "score": 0.029206349206349208
+            }
+          ],
+          "judge": null,
+          "latency": {
+            "total_seconds": 0.815988025000479,
+            "llm_seconds": 0.7274100829999952
+          },
+          "tokens": {
+            "input": 1192,
+            "output": 6
+          },
+          "cost_usd": 0.0
+        },
+        {
+          "id": "h04",
+          "question": "What attributes does the AI RMF strive for according to Appendix D?",
+          "answerable": true,
+          "hit_at_k": true,
+          "top1_correct": true,
+          "top1_score": 0.7855070233345032,
+          "top1_source": "NIST.AI.100-1.pdf",
+          "top1_page": 47,
+          "gate_refused": false,
+          "refused": false,
+          "refusal_reason": null,
+          "answer": "According to Appendix D, the AI RMF strives to:\n\n*   Be risk-based, resource-efficient, pro-innovation, and voluntary [NIST.AI.100-1.pdf, p. 47].\n*   Be consensus-driven and developed and regularly updated through an open, transparent process, ensuring all stakeholders have the opportunity to contribute [NIST.AI.100-1.pdf, p. 47].\n*   Use clear and plain language that is understandable by a broad audience\u2014including senior executives, officials, and non-AI professionals\u2014while maintaining sufficient technical depth for practitioners, and allow for the communication of AI risks across an organization, between organizations, with customers, and to the public [NIST.AI.100-1.pdf, p. 47].\n*   Provide common language and understanding to manage AI risks, including taxonomy, terminology, definitions, metrics, and characterizations [NIST.AI.100-1.pdf, p. 47].\n*   Be easily usable and fit well with other aspects of risk management by being intuitive, readily adaptable to broader risk management strategies, and consistent or aligned with other approaches [NIST.AI.100-1.pdf, p. 47].",
+          "citations": [
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 47
+            }
+          ],
+          "invalid_citations": [],
+          "used": [
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 47,
+              "index": 0,
+              "score": 0.03278688524590164
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 26,
+              "index": 0,
+              "score": 0.02900988017658188
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 14,
+              "index": 0,
+              "score": 0.028985507246376812
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 7,
+              "index": 1,
+              "score": 0.028949545078577336
+            }
+          ],
+          "judge": {
+            "faithfulness": 5.0,
+            "answer_relevance": 5.0,
+            "correctness": 5.0,
+            "reason": "The system accurately and comprehensively extracted the attributes listed in Appendix D of the provided document."
+          },
+          "latency": {
+            "total_seconds": 2.6804366110000046,
+            "llm_seconds": 2.5942705909992583
+          },
+          "tokens": {
+            "input": 1351,
+            "output": 274
+          },
+          "cost_usd": 0.0
+        },
+        {
+          "id": "h05",
+          "question": "What risks does the Generative AI Profile's Human-AI Configuration category describe?",
+          "answerable": true,
+          "hit_at_k": false,
+          "top1_correct": false,
+          "top1_score": 0.7801113128662109,
+          "top1_source": "AI_RMF_Playbook.pdf",
+          "top1_page": 24,
+          "gate_refused": false,
+          "refused": true,
+          "refusal_reason": "model",
+          "answer": "I don't know.",
+          "citations": [],
+          "invalid_citations": [],
+          "used": [
+            {
+              "source": "AI_RMF_Playbook.pdf",
+              "page": 24,
+              "index": 0,
+              "score": 0.030798389007344232
+            },
+            {
+              "source": "NIST.AI.600-1.pdf",
+              "page": 1,
+              "index": 0,
+              "score": 0.030621785881252923
+            },
+            {
+              "source": "NIST.AI.600-1.pdf",
+              "page": 2,
+              "index": 0,
+              "score": 0.027692895339954164
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 38,
+              "index": 1,
+              "score": 0.02629443272196072
+            }
+          ],
+          "judge": null,
+          "latency": {
+            "total_seconds": 8.447673490999478,
+            "llm_seconds": 8.364232730000367
+          },
+          "tokens": {
+            "input": 948,
+            "output": 6
+          },
+          "cost_usd": 0.0
+        },
+        {
+          "id": "h06",
+          "question": "What does the Generative AI Profile's Information Integrity risk cover?",
+          "answerable": true,
+          "hit_at_k": false,
+          "top1_correct": false,
+          "top1_score": 0.7833757400512695,
+          "top1_source": "NIST.AI.600-1.pdf",
+          "top1_page": 1,
+          "gate_refused": false,
+          "refused": false,
+          "refusal_reason": null,
+          "answer": "The Generative AI Profile\u2019s Information Integrity risk covers understanding content lineage and origin [NIST.AI.600-1.pdf, p. 29], determining data origin [NIST.AI.600-1.pdf, p. 28], tracking data and content flows (including original sources, transformations, and decision-making criteria) [NIST.AI.600-1.pdf, p. 28], and managing content provenance [NIST.AI.600-1.pdf, p. 28, 29].",
+          "citations": [
+            {
+              "source": "NIST.AI.600-1.pdf",
+              "page": 29
+            },
+            {
+              "source": "NIST.AI.600-1.pdf",
+              "page": 28
+            }
+          ],
+          "invalid_citations": [],
+          "used": [
+            {
+              "source": "NIST.AI.600-1.pdf",
+              "page": 1,
+              "index": 0,
+              "score": 0.031054405392392875
+            },
+            {
+              "source": "NIST.AI.600-1.pdf",
+              "page": 29,
+              "index": 1,
+              "score": 0.029386529386529386
+            },
+            {
+              "source": "NIST.AI.600-1.pdf",
+              "page": 2,
+              "index": 0,
+              "score": 0.027972027972027972
+            },
+            {
+              "source": "NIST.AI.600-1.pdf",
+              "page": 28,
+              "index": 0,
+              "score": 0.026973565905412694
+            }
+          ],
+          "judge": {
+            "faithfulness": 5.0,
+            "answer_relevance": 3.0,
+            "correctness": 2.0,
+            "reason": "The system identified mitigation strategies and technical tasks related to Information Integrity rather than defining the actual risk itself as requested."
+          },
+          "latency": {
+            "total_seconds": 1.4481602010000643,
+            "llm_seconds": 1.3357339240001238
+          },
+          "tokens": {
+            "input": 920,
+            "output": 125
+          },
+          "cost_usd": 0.0
+        },
+        {
+          "id": "h07",
+          "question": "What are the two primary information security risks GAI systems present according to the Generative AI Profile?",
+          "answerable": true,
+          "hit_at_k": true,
+          "top1_correct": true,
+          "top1_score": 0.8583953380584717,
+          "top1_source": "NIST.AI.600-1.pdf",
+          "top1_page": 14,
+          "gate_refused": false,
+          "refused": false,
+          "refusal_reason": null,
+          "answer": "The two primary information security risks GAI systems present are:\n\n1. They could discover or enable new cybersecurity risks by lowering the barriers for or easing the automated exercise of offensive capabilities [NIST.AI.600-1.pdf, p. 14].\n2. They expand the available attack surface, as GAI systems themselves are vulnerable to attacks like prompt injection or data poisoning [NIST.AI.600-1.pdf, p. 14].",
+          "citations": [
+            {
+              "source": "NIST.AI.600-1.pdf",
+              "page": 14
+            }
+          ],
+          "invalid_citations": [],
+          "used": [
+            {
+              "source": "NIST.AI.600-1.pdf",
+              "page": 14,
+              "index": 1,
+              "score": 0.03278688524590164
+            },
+            {
+              "source": "NIST.AI.600-1.pdf",
+              "page": 51,
+              "index": 0,
+              "score": 0.031754032258064516
+            },
+            {
+              "source": "NIST.AI.600-1.pdf",
+              "page": 6,
+              "index": 0,
+              "score": 0.031746031746031744
+            },
+            {
+              "source": "NIST.AI.600-1.pdf",
+              "page": 5,
+              "index": 1,
+              "score": 0.02928692699490662
+            }
+          ],
+          "judge": {
+            "faithfulness": 5.0,
+            "answer_relevance": 5.0,
+            "correctness": 5.0,
+            "reason": "The system accurately identified the two primary risks mentioned in the provided text and cited the source correctly."
+          },
+          "latency": {
+            "total_seconds": 1.479078978999496,
+            "llm_seconds": 1.3713087120004275
+          },
+          "tokens": {
+            "input": 1231,
+            "output": 101
+          },
+          "cost_usd": 0.0
+        },
+        {
+          "id": "h08",
+          "question": "What intellectual property risks does the Generative AI Profile identify for GAI systems?",
+          "answerable": true,
+          "hit_at_k": true,
+          "top1_correct": false,
+          "top1_score": 0.8368175625801086,
+          "top1_source": "NIST.AI.600-1.pdf",
+          "top1_page": 28,
+          "gate_refused": false,
+          "refused": false,
+          "refusal_reason": null,
+          "answer": "The Generative AI Profile identifies the following intellectual property risks for GAI systems:\n\n*   **Copyright Infringement:** Risks may arise if copyrighted works are used in a manner that does not constitute fair use [NIST.AI.600-1.pdf, p. 15]. Specifically, outputs that display instances of training data memorization could infringe on copyright [NIST.AI.600-1.pdf, p. 15].\n*   **Unauthorized Emulation:** Risks exist regarding the use or emulation of personal identity, likeness, or voice without permission [NIST.AI.600-1.pdf, p. 15].\n*   **Data and Software Usage:** Risks include the potential infringement of third-party intellectual property or other rights through the use of third-party data or software [NIST.AI.600-1.pdf, p. 30].\n*   **Training Data Curation:** Risks involve the curation of training data and the potential use of proprietary or sensitive training data in ways that may not be consistent with applicable laws [NIST.AI.600-1.pdf, p. 30, p. 31].",
+          "citations": [
+            {
+              "source": "NIST.AI.600-1.pdf",
+              "page": 15
+            },
+            {
+              "source": "NIST.AI.600-1.pdf",
+              "page": 30
+            },
+            {
+              "source": "NIST.AI.600-1.pdf",
+              "page": 31
+            }
+          ],
+          "invalid_citations": [],
+          "used": [
+            {
+              "source": "NIST.AI.600-1.pdf",
+              "page": 28,
+              "index": 0,
+              "score": 0.030886196246139225
+            },
+            {
+              "source": "NIST.AI.600-1.pdf",
+              "page": 30,
+              "index": 0,
+              "score": 0.030536130536130537
+            },
+            {
+              "source": "NIST.AI.600-1.pdf",
+              "page": 15,
+              "index": 1,
+              "score": 0.03028233151183971
+            },
+            {
+              "source": "NIST.AI.600-1.pdf",
+              "page": 31,
+              "index": 0,
+              "score": 0.030090497737556562
+            }
+          ],
+          "judge": {
+            "faithfulness": 5.0,
+            "answer_relevance": 5.0,
+            "correctness": 5.0,
+            "reason": "The system accurately synthesized the intellectual property risks identified across the provided document pages."
+          },
+          "latency": {
+            "total_seconds": 3.683222814000146,
+            "llm_seconds": 3.5907904710002185
+          },
+          "tokens": {
+            "input": 1304,
+            "output": 257
+          },
+          "cost_usd": 0.0
+        },
+        {
+          "id": "h09",
+          "question": "What does the AI RMF Playbook's GOVERN 2.2 subcategory require?",
+          "answerable": true,
+          "hit_at_k": false,
+          "top1_correct": false,
+          "top1_score": 0.7765111923217773,
+          "top1_source": "NIST.AI.100-1.pdf",
+          "top1_page": 26,
+          "gate_refused": false,
+          "refused": true,
+          "refusal_reason": "model",
+          "answer": "I don't know.",
+          "citations": [],
+          "invalid_citations": [],
+          "used": [
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 26,
+              "index": 0,
+              "score": 0.032266458495966696
+            },
+            {
+              "source": "AI_RMF_Playbook.pdf",
+              "page": 4,
+              "index": 0,
+              "score": 0.032266458495966696
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 3,
+              "index": 1,
+              "score": 0.029910714285714284
+            },
+            {
+              "source": "AI_RMF_Playbook.pdf",
+              "page": 1,
+              "index": 0,
+              "score": 0.029827662395050816
+            }
+          ],
+          "judge": null,
+          "latency": {
+            "total_seconds": 1.5321944770003029,
+            "llm_seconds": 1.4353289279997625
+          },
+          "tokens": {
+            "input": 722,
+            "output": 6
+          },
+          "cost_usd": 0.0
+        },
+        {
+          "id": "h10",
+          "question": "What does the AI RMF Playbook's MAP 1.1 subcategory call for?",
+          "answerable": true,
+          "hit_at_k": false,
+          "top1_correct": false,
+          "top1_score": 0.8098479509353638,
+          "top1_source": "NIST.AI.100-1.pdf",
+          "top1_page": 26,
+          "gate_refused": false,
+          "refused": true,
+          "refusal_reason": "model",
+          "answer": "I don't know.",
+          "citations": [],
+          "invalid_citations": [],
+          "used": [
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 26,
+              "index": 0,
+              "score": 0.032018442622950824
+            },
+            {
+              "source": "AI_RMF_Playbook.pdf",
+              "page": 4,
+              "index": 0,
+              "score": 0.03200204813108039
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 37,
+              "index": 0,
+              "score": 0.031009615384615385
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 30,
+              "index": 2,
+              "score": 0.030309988518943745
+            }
+          ],
+          "judge": null,
+          "latency": {
+            "total_seconds": 7.372121201000482,
+            "llm_seconds": 7.253562822000276
+          },
+          "tokens": {
+            "input": 989,
+            "output": 6
+          },
+          "cost_usd": 0.0
+        },
+        {
+          "id": "h11",
+          "question": "What does the AI RMF Playbook's MEASURE 2.3 subcategory say about performance or assurance criteria?",
+          "answerable": true,
+          "hit_at_k": false,
+          "top1_correct": false,
+          "top1_score": 0.7656786441802979,
+          "top1_source": "AI_RMF_Playbook.pdf",
+          "top1_page": 4,
+          "gate_refused": false,
+          "refused": true,
+          "refusal_reason": "model",
+          "answer": "I don't know.",
+          "citations": [],
+          "invalid_citations": [],
+          "used": [
+            {
+              "source": "AI_RMF_Playbook.pdf",
+              "page": 4,
+              "index": 0,
+              "score": 0.03125763125763126
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 34,
+              "index": 0,
+              "score": 0.030834914611005692
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 26,
+              "index": 0,
+              "score": 0.030309988518943745
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 36,
+              "index": 0,
+              "score": 0.02938045560996381
+            }
+          ],
+          "judge": null,
+          "latency": {
+            "total_seconds": 1.9485905690007712,
+            "llm_seconds": 1.8573410399994827
+          },
+          "tokens": {
+            "input": 1223,
+            "output": 6
+          },
+          "cost_usd": 0.0
+        },
+        {
+          "id": "h12",
+          "question": "What does the AI RMF Playbook's MANAGE 3.1 subcategory cover?",
+          "answerable": true,
+          "hit_at_k": false,
+          "top1_correct": false,
+          "top1_score": 0.7905329465866089,
+          "top1_source": "AI_RMF_Playbook.pdf",
+          "top1_page": 4,
+          "gate_refused": false,
+          "refused": true,
+          "refusal_reason": "model",
+          "answer": "I don't know.",
+          "citations": [],
+          "invalid_citations": [],
+          "used": [
+            {
+              "source": "AI_RMF_Playbook.pdf",
+              "page": 4,
+              "index": 0,
+              "score": 0.03200204813108039
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 26,
+              "index": 0,
+              "score": 0.0315136476426799
+            },
+            {
+              "source": "AI_RMF_Playbook.pdf",
+              "page": 1,
+              "index": 0,
+              "score": 0.030886196246139225
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 39,
+              "index": 0,
+              "score": 0.03047794966520434
+            }
+          ],
+          "judge": null,
+          "latency": {
+            "total_seconds": 3.3537848690002647,
+            "llm_seconds": 3.2601170230000207
+          },
+          "tokens": {
+            "input": 752,
+            "output": 6
+          },
+          "cost_usd": 0.0
+        },
+        {
+          "id": "hu01",
+          "question": "Who painted the Mona Lisa?",
+          "answerable": false,
+          "hit_at_k": null,
+          "top1_correct": false,
+          "top1_score": 0.41860854625701904,
+          "top1_source": "AI_RMF_Playbook.pdf",
+          "top1_page": 144,
+          "gate_refused": true,
+          "refused": true,
+          "refusal_reason": "score_threshold",
+          "answer": "I don't know.",
+          "citations": [],
+          "invalid_citations": [],
+          "used": [],
+          "judge": null,
+          "latency": {
+            "total_seconds": 0.08461548799914453,
+            "llm_seconds": 0.0
+          },
+          "tokens": {
+            "input": 0,
+            "output": 0
+          },
+          "cost_usd": 0.0
+        },
+        {
+          "id": "hu02",
+          "question": "What is the speed of light in a vacuum in meters per second?",
+          "answerable": false,
+          "hit_at_k": null,
+          "top1_correct": false,
+          "top1_score": 0.4865112900733948,
+          "top1_source": "AI_RMF_Playbook.pdf",
+          "top1_page": 85,
+          "gate_refused": true,
+          "refused": true,
+          "refusal_reason": "score_threshold",
+          "answer": "I don't know.",
+          "citations": [],
+          "invalid_citations": [],
+          "used": [],
+          "judge": null,
+          "latency": {
+            "total_seconds": 0.18966279100004613,
+            "llm_seconds": 0.0
+          },
+          "tokens": {
+            "input": 0,
+            "output": 0
+          },
+          "cost_usd": 0.0
+        },
+        {
+          "id": "hu03",
+          "question": "Which football club won the 2024 UEFA Champions League?",
+          "answerable": false,
+          "hit_at_k": null,
+          "top1_correct": false,
+          "top1_score": 0.47538119554519653,
+          "top1_source": "NIST.AI.600-1.pdf",
+          "top1_page": 2,
+          "gate_refused": true,
+          "refused": true,
+          "refusal_reason": "score_threshold",
+          "answer": "I don't know.",
+          "citations": [],
+          "invalid_citations": [],
+          "used": [],
+          "judge": null,
+          "latency": {
+            "total_seconds": 0.08450085799995577,
+            "llm_seconds": 0.0
+          },
+          "tokens": {
+            "input": 0,
+            "output": 0
+          },
+          "cost_usd": 0.0
+        },
+        {
+          "id": "hu04",
+          "question": "What does the NIST AI RMF say about federated learning?",
+          "answerable": false,
+          "hit_at_k": null,
+          "top1_correct": false,
+          "top1_score": 0.814731240272522,
+          "top1_source": "NIST.AI.100-1.pdf",
+          "top1_page": 47,
+          "gate_refused": false,
+          "refused": true,
+          "refusal_reason": "model",
+          "answer": "I don't know.",
+          "citations": [],
+          "invalid_citations": [],
+          "used": [
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 47,
+              "index": 0,
+              "score": 0.030886196246139225
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 8,
+              "index": 0,
+              "score": 0.030798389007344232
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 24,
+              "index": 0,
+              "score": 0.030798389007344232
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 26,
+              "index": 0,
+              "score": 0.0288981288981289
+            }
+          ],
+          "judge": null,
+          "latency": {
+            "total_seconds": 18.53956434199972,
+            "llm_seconds": 4.0352284319997125
+          },
+          "tokens": {
+            "input": 1233,
+            "output": 6
+          },
+          "cost_usd": 0.0
+        },
+        {
+          "id": "hu05",
+          "question": "What does the NIST AI RMF say about blockchain consensus mechanisms?",
+          "answerable": false,
+          "hit_at_k": null,
+          "top1_correct": false,
+          "top1_score": 0.7816422581672668,
+          "top1_source": "NIST.AI.100-1.pdf",
+          "top1_page": 14,
+          "gate_refused": false,
+          "refused": true,
+          "refusal_reason": "model",
+          "answer": "I don't know.",
+          "citations": [],
+          "invalid_citations": [],
+          "used": [
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 14,
+              "index": 0,
+              "score": 0.030536130536130537
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 24,
+              "index": 0,
+              "score": 0.029631255487269532
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 47,
+              "index": 0,
+              "score": 0.029551337359792925
+            },
+            {
+              "source": "NIST.AI.100-1.pdf",
+              "page": 8,
+              "index": 0,
+              "score": 0.0293236301369863
+            }
+          ],
+          "judge": null,
+          "latency": {
+            "total_seconds": 4.759383339000124,
+            "llm_seconds": 4.583781540999553
+          },
+          "tokens": {
+            "input": 1221,
+            "output": 6
+          },
+          "cost_usd": 0.0
+        },
+        {
+          "id": "hu06",
+          "question": "What is the tallest mountain on Earth?",
+          "answerable": false,
+          "hit_at_k": null,
+          "top1_correct": false,
+          "top1_score": 0.47156786918640137,
+          "top1_source": "AI_RMF_Playbook.pdf",
+          "top1_page": 61,
+          "gate_refused": true,
+          "refused": true,
+          "refusal_reason": "score_threshold",
+          "answer": "I don't know.",
+          "citations": [],
+          "invalid_citations": [],
+          "used": [],
+          "judge": null,
+          "latency": {
+            "total_seconds": 0.11077522599953227,
+            "llm_seconds": 0.0
+          },
+          "tokens": {
+            "input": 0,
+            "output": 0
+          },
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  }
+}
