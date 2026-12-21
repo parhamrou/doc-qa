@@ -2,8 +2,8 @@ import absl.testing.absltest
 
 from docqa.answering import answer
 from docqa.evaluation import judge, questions
-from docqa.index.store import SearchResult
 from docqa.llm import base
+from docqa.retrieval.base import RetrievalHit
 
 
 class _FakeJudgeModel:
@@ -46,8 +46,8 @@ def _result() -> answer.AnswerResult:
         answer="Trustworthy AI is valid and reliable [a.pdf, p. 17].",
         citations=[answer.Citation(source="a.pdf", page=17)],
         invalid_citations=[],
-        retrieved=[SearchResult(source="a.pdf", page=17, index=0, text="Valid and reliable.", distance=0.1)],
-        used=[SearchResult(source="a.pdf", page=17, index=0, text="Valid and reliable.", distance=0.1)],
+        retrieved=[RetrievalHit(source="a.pdf", page=17, index=0, text="Valid and reliable.", score=0.9)],
+        used=[RetrievalHit(source="a.pdf", page=17, index=0, text="Valid and reliable.", score=0.9)],
         model="test-model",
         input_tokens=10,
         output_tokens=10,

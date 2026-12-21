@@ -3,7 +3,7 @@ import absl.testing.absltest
 from docqa.evaluation import questions, refusal_metrics
 
 
-def _score(question_id: str, answerable: bool, distance: float | None) -> refusal_metrics.QuestionScore:
+def _score(question_id: str, answerable: bool, score: float | None) -> refusal_metrics.QuestionScore:
     return refusal_metrics.QuestionScore(
         question=questions.EvalQuestion(
             id=question_id,
@@ -13,7 +13,7 @@ def _score(question_id: str, answerable: bool, distance: float | None) -> refusa
             source="s.pdf" if answerable else None,
             page=1 if answerable else None,
         ),
-        top1_distance=distance,
+        top1_score=score,
         top1_source="s.pdf",
         top1_page=1,
         hit_at_k=True if answerable else None,
@@ -23,10 +23,10 @@ def _score(question_id: str, answerable: bool, distance: float | None) -> refusa
 class ThresholdMetricsTest(absl.testing.absltest.TestCase):
     def test_counts_false_refusals_and_out_of_scope_refusals_at_boundary(self) -> None:
         scores = [
-            _score("a1", True, 0.2),
+            _score("a1", True, 0.4),
             _score("a2", True, 0.3),
-            _score("u1", False, 0.4),
-            _score("u2", False, 0.5),
+            _score("u1", False, 0.2),
+            _score("u2", False, 0.1),
         ]
 
         metrics = refusal_metrics.threshold_metrics(scores, 0.3)
@@ -35,9 +35,9 @@ class ThresholdMetricsTest(absl.testing.absltest.TestCase):
         self.assertEqual(metrics.unanswerable_refused, 2)
         self.assertAlmostEqual(metrics.balanced_accuracy, 1.0)
 
-    def test_none_distance_counts_as_refused_and_strictly_above_threshold(self) -> None:
+    def test_none_score_counts_as_refused_and_strictly_below_threshold(self) -> None:
         scores = [
-            _score("a1", True, 0.31),
+            _score("a1", True, 0.29),
             _score("a2", True, None),
             _score("u1", False, 0.30),
         ]
@@ -58,6 +58,16 @@ class ThresholdMetricsTest(absl.testing.absltest.TestCase):
         best = refusal_metrics.choose_threshold(metrics_list)
 
         self.assertEqual(best.threshold, 0.35)
+
+    def test_choose_threshold_treats_floating_point_ties_as_equal(self) -> None:
+        metrics_list = [
+            refusal_metrics.ThresholdMetrics(2.0, 20, 4, 10, 9, (0.8 + 0.9) / 2),
+            refusal_metrics.ThresholdMetrics(-5.0, 20, 0, 10, 7, (1.0 + 0.7) / 2),
+        ]
+
+        best = refusal_metrics.choose_threshold(metrics_list)
+
+        self.assertEqual(best.threshold, -5.0)
 
     def test_choose_threshold_requires_metrics(self) -> None:
         with self.assertRaises(ValueError):

@@ -3,6 +3,7 @@
 import dataclasses
 import json
 import math
+import os
 import pathlib
 import time
 
@@ -11,11 +12,13 @@ import absl.flags
 import absl.logging
 from dotenv import load_dotenv
 
+from docqa import config
 from docqa.answering import answer, prompt, retrieve
 from docqa.evaluation import judge, questions, refusal_metrics
 from docqa.index import builder, store
 from docqa.index import embedder as embedder_module
 from docqa.llm import factory, retry
+from docqa.retrieval import rerank
 
 questions_path = absl.flags.DEFINE_string(
     name="questions", default="eval/questions.json", help="Path to the evaluation questions JSON."
@@ -46,6 +49,11 @@ limit = absl.flags.DEFINE_integer(
 )
 request_delay_seconds = absl.flags.DEFINE_float(
     name="request_delay_seconds", default=2.0, help="Pause between questions to stay under free-tier rate limits."
+)
+retrieval_mode = absl.flags.DEFINE_string(
+    name="retrieval_mode",
+    default=None,
+    help="dense, hybrid or hybrid_rerank; defaults to RETRIEVAL_MODE or the project default.",
 )
 
 
@@ -198,7 +206,7 @@ def _evaluate_question(
         "answerable": item.answerable,
         "hit_at_k": retrieval.hit_at_k,
         "top1_correct": top1_correct,
-        "top1_distance": retrieval.top1_distance,
+        "top1_score": retrieval.top1_score,
         "top1_source": retrieval.top1_source,
         "top1_page": retrieval.top1_page,
         "gate_refused": result.refused,
@@ -210,7 +218,7 @@ def _evaluate_question(
             {"source": citation.source, "page": citation.page} for citation in result.invalid_citations
         ],
         "used": [
-            {"source": chunk.source, "page": chunk.page, "index": chunk.index, "distance": chunk.distance}
+            {"source": chunk.source, "page": chunk.page, "index": chunk.index, "score": chunk.score}
             for chunk in result.used
         ],
         "judge": judge_entry,
@@ -251,6 +259,7 @@ def _format_summary(payload: dict) -> str:
         "",
         "Conditions:",
         f"- Embedding model: `{payload['embedding_model']}`",
+        f"- Retrieval mode: `{payload['retrieval_mode']}`",
         f"- Chat/judge model: `{payload['judge_model']}` (provider `{payload['provider']}`), judge temperature 0",
         (
             f"- Questions: {payload['questions_total']} total ({payload['answerable_total']} answerable, "
@@ -273,7 +282,7 @@ def _format_summary(payload: dict) -> str:
         config = payload["configs"][size]
         aggregate = config["aggregate"]
         lines.append(
-            f"| {size} | {config['overlap']} | {config['chunks']} | {config['threshold']:.2f} | "
+            f"| {size} | {config['overlap']} | {config['chunks']} | {config['threshold']:.3f} | "
             f"{aggregate['hit_at_k_rate']:.2f} | {aggregate['top1_rate']:.2f} | "
             f"{aggregate['false_refusals']}/{aggregate['answerable_total']} "
             f"({aggregate['gate_false_refusals']}+{aggregate['model_refusals_answerable']}) | "
@@ -331,12 +340,15 @@ def main(argv: list[str]) -> None:
         raise absl.app.UsageError(str(error)) from error
     text_embedder = embedder_module.Embedder(model.value)
     judge_client = judge.Judge(chat_model)
+    mode = config.resolve_retrieval_mode(retrieval_mode.value or os.environ.get("RETRIEVAL_MODE"))
+    shared_reranker = rerank.CrossEncoderReranker() if mode == retrieve.HYBRID_RERANK_MODE else None
     loaded_questions = questions.load_questions(pathlib.Path(questions_path.value))
     if limit.value > 0:
         loaded_questions = loaded_questions[: limit.value]
     specs = _parse_sizes(sizes.value, overlap_ratio.value)
     payload: dict = {
         "embedding_model": text_embedder.model_name,
+        "retrieval_mode": mode,
         "provider": chat_model.provider,
         "judge_model": chat_model.model,
         "k": k.value,
@@ -352,9 +364,14 @@ def main(argv: list[str]) -> None:
     for spec in specs:
         index_dir = results_root / f"chroma_{spec.chunk_size}"
         chunk_count = _ensure_index(source_dir, index_dir, text_embedder, spec)
-        retriever = retrieve.Retriever(text_embedder, store.ChunkStore(index_dir))
+        retriever = retrieve.create_retriever(
+            mode,
+            text_embedder,
+            store.ChunkStore(index_dir),
+            reranker=shared_reranker,
+        )
         scores = [refusal_metrics.score_question(retriever, item, k.value) for item in loaded_questions]
-        metrics_list = refusal_metrics.sweep(scores, list(refusal_metrics.DEFAULT_THRESHOLDS))
+        metrics_list = refusal_metrics.sweep(scores, list(config.DEFAULT_THRESHOLD_GRIDS[mode]))
         best = refusal_metrics.choose_threshold(metrics_list)
         answerer = answer.Answerer(
             retriever,
@@ -362,7 +379,7 @@ def main(argv: list[str]) -> None:
             k=k.value,
             max_context_tokens=max_context_tokens.value,
             max_output_tokens=max_output_tokens.value,
-            distance_threshold=best.threshold,
+            score_threshold=best.threshold,
         )
         records: list[dict] = []
         config_payload = {
@@ -380,13 +397,13 @@ def main(argv: list[str]) -> None:
             config_payload["aggregate"] = _aggregate(records)
             _write_results(results_path, payload)
             absl.logging.info(
-                "[size %d %d/%d] %s refused=%s dist=%s judge=%s",
+                "[size %d %d/%d] %s refused=%s score=%s judge=%s",
                 spec.chunk_size,
                 index,
                 len(loaded_questions),
                 item.id,
                 record["refused"],
-                f"{record['top1_distance']:.3f}" if record["top1_distance"] is not None else "none",
+                f"{record['top1_score']:.4f}" if record["top1_score"] is not None else "none",
                 record["judge"],
             )
             if request_delay_seconds.value > 0 and index < len(loaded_questions):

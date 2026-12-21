@@ -1,7 +1,7 @@
 import absl.testing.absltest
 
 from docqa.answering import prompt
-from docqa.index.store import SearchResult
+from docqa.retrieval.base import RetrievalHit
 
 
 def _word_count(text: str) -> int:
@@ -11,19 +11,19 @@ def _word_count(text: str) -> int:
 class PromptTest(absl.testing.absltest.TestCase):
     def setUp(self) -> None:
         self.results = [
-            SearchResult(
+            RetrievalHit(
                 source="a.pdf",
                 page=3,
                 index=0,
                 text="Risks should be measured before launch.",
-                distance=0.1,
+                score=0.9,
             ),
-            SearchResult(
+            RetrievalHit(
                 source="b.pdf",
                 page=7,
                 index=1,
                 text="The framework lists governance actions.",
-                distance=0.2,
+                score=0.8,
             ),
         ]
 

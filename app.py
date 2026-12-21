@@ -27,6 +27,11 @@ def get_store(index_dir: str) -> store.ChunkStore:
     return store.ChunkStore(pathlib.Path(index_dir))
 
 
+@st.cache_resource(show_spinner="Loading retriever…")
+def get_retriever(mode: str, index_dir: str):
+    return retrieve.create_retriever(mode, get_embedder(), get_store(index_dir))
+
+
 @st.cache_resource(show_spinner="Connecting to the LLM…")
 def get_chat_model():
     return factory.create_chat_model()
@@ -38,14 +43,18 @@ def _load_secrets() -> None:
         helpers.load_secrets_into_env(st.secrets)
 
 
-def _threshold_from_env() -> float:
-    raw = os.environ.get("REFUSAL_DISTANCE_THRESHOLD")
-    if not raw:
-        return answer.DEFAULT_DISTANCE_THRESHOLD
+def _mode_from_env() -> str:
     try:
-        return float(raw)
+        return config.resolve_retrieval_mode(os.environ.get("RETRIEVAL_MODE"))
     except ValueError:
-        return answer.DEFAULT_DISTANCE_THRESHOLD
+        return config.DEFAULT_RETRIEVAL_MODE
+
+
+def _threshold_from_env(mode: str) -> float:
+    try:
+        return config.resolve_score_threshold(mode, os.environ.get("REFUSAL_SCORE_THRESHOLD"))
+    except ValueError:
+        return config.DEFAULT_SCORE_THRESHOLDS[mode]
 
 
 def _llm_label() -> str:
@@ -85,9 +94,12 @@ def render_assistant(payload: dict) -> None:
         with st.expander(f"Retrieved chunks ({len(chunks)} · {used_count} used in prompt)"):
             for index, chunk in enumerate(chunks, start=1):
                 marker = "used in prompt" if chunk["used"] else "not in prompt"
+                confidence = (
+                    f" · gate confidence `{chunk['gate_score']:.3f}`" if chunk.get("gate_score") is not None else ""
+                )
                 st.markdown(
                     f"**[{index}] {chunk['source']}, page {chunk['page']}, chunk {chunk['index']}** · "
-                    f"distance `{chunk['distance']:.3f}` · {marker}"
+                    f"score `{chunk['score']:.3f}`{confidence} · {marker}"
                 )
                 text = chunk["text"]
                 st.caption(text[:500] + ("…" if len(text) > 500 else ""))
@@ -97,6 +109,8 @@ def render_assistant(payload: dict) -> None:
 
 def main() -> None:
     _load_secrets()
+    mode = _mode_from_env()
+    threshold = _threshold_from_env(mode)
     demo_index = config.DEMO_INDEX_DIR if config.DEMO_INDEX_DIR.exists() else config.LOCAL_INDEX_DIR
     if "index_dir" not in st.session_state:
         st.session_state.index_dir = str(demo_index)
@@ -140,7 +154,7 @@ def main() -> None:
         st.divider()
         st.caption(
             f"Chunk size {config.BEST_CHUNK_SIZE} tokens · overlap {config.BEST_OVERLAP} · top-k 4 · "
-            f"refusal distance {_threshold_from_env():.2f}"
+            f"retrieval {mode} · refusal score {threshold:.3f}"
         )
         st.caption(f"LLM: {_llm_label()} · embeddings: {embedder.MODEL_NAME}")
         if not _llm_configured():
@@ -162,14 +176,14 @@ def main() -> None:
     with st.chat_message("assistant"):
         try:
             chat_model = get_chat_model()
-            retriever = retrieve.Retriever(get_embedder(), get_store(st.session_state.index_dir))
+            retriever = get_retriever(mode, st.session_state.index_dir)
             answerer = answer.Answerer(
                 retriever,
                 chat_model,
                 k=4,
                 max_context_tokens=2000,
                 max_output_tokens=512,
-                distance_threshold=_threshold_from_env(),
+                score_threshold=threshold,
             )
             with st.spinner("Retrieving context and generating an answer…"):
                 result = answerer.answer(question)

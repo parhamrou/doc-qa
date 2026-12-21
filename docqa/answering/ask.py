@@ -8,6 +8,7 @@ import absl.flags
 import absl.logging
 from dotenv import load_dotenv
 
+from docqa import config
 from docqa.answering import answer, prompt, retrieve
 from docqa.index import embedder, store
 from docqa.llm import factory
@@ -26,10 +27,15 @@ source = absl.flags.DEFINE_string(name="source", default=None, help="Only search
 show_chunks = absl.flags.DEFINE_boolean(
     name="show_chunks", default=True, help="Show the retrieved chunks after the answer."
 )
-distance_threshold = absl.flags.DEFINE_float(
-    name="distance_threshold",
+retrieval_mode = absl.flags.DEFINE_string(
+    name="retrieval_mode",
     default=None,
-    help="Cosine distance above which to refuse; defaults to REFUSAL_DISTANCE_THRESHOLD or the calibrated default.",
+    help="dense, hybrid or hybrid_rerank; defaults to RETRIEVAL_MODE or the project default.",
+)
+score_threshold = absl.flags.DEFINE_float(
+    name="score_threshold",
+    default=None,
+    help="Top retrieval score below which to refuse; defaults to REFUSAL_SCORE_THRESHOLD or the mode default.",
 )
 
 
@@ -43,16 +49,6 @@ def _rate_from_env(name: str) -> float:
         raise ValueError(f"{name} must be a number, got {raw!r}") from error
 
 
-def _threshold_from_env() -> float:
-    raw = os.environ.get("REFUSAL_DISTANCE_THRESHOLD")
-    if not raw:
-        return answer.DEFAULT_DISTANCE_THRESHOLD
-    try:
-        return float(raw)
-    except ValueError as error:
-        raise ValueError(f"REFUSAL_DISTANCE_THRESHOLD must be a number, got {raw!r}") from error
-
-
 def main(argv: list[str]) -> None:
     """Answers `--question`, logging the answer, citations, retrieved chunks and query stats."""
     del argv  # Unused.
@@ -63,10 +59,16 @@ def main(argv: list[str]) -> None:
         chat_model = factory.create_chat_model()
         input_price = _rate_from_env("LLM_INPUT_COST_PER_MILLION_USD")
         output_price = _rate_from_env("LLM_OUTPUT_COST_PER_MILLION_USD")
-        threshold = distance_threshold.value if distance_threshold.value is not None else _threshold_from_env()
+        mode = config.resolve_retrieval_mode(retrieval_mode.value or os.environ.get("RETRIEVAL_MODE"))
+        threshold = (
+            score_threshold.value
+            if score_threshold.value is not None
+            else config.resolve_score_threshold(mode, os.environ.get("REFUSAL_SCORE_THRESHOLD"))
+        )
     except ValueError as error:
         raise absl.app.UsageError(str(error)) from error
-    retriever = retrieve.Retriever(
+    retriever = retrieve.create_retriever(
+        mode,
         embedder.Embedder(model.value),
         store.ChunkStore(pathlib.Path(chroma_dir.value)),
     )
@@ -76,19 +78,20 @@ def main(argv: list[str]) -> None:
         k=k.value,
         max_context_tokens=max_context_tokens.value,
         max_output_tokens=max_output_tokens.value,
-        distance_threshold=threshold,
+        score_threshold=threshold,
         input_price_per_million_usd=input_price,
         output_price_per_million_usd=output_price,
     )
     result = answerer.answer(question.value, source=source.value)
     absl.logging.info("Answer:\n%s", result.answer)
     if result.refused:
-        top_distance = f"{result.retrieved[0].distance:.3f}" if result.retrieved else "n/a"
+        top_score = f"{result.retrieved[0].confidence:.3f}" if result.retrieved else "n/a"
         absl.logging.info(
-            "Refused: reason=%s top_distance=%s threshold=%.3f",
+            "Refused: reason=%s top_score=%s threshold=%.3f mode=%s",
             result.refusal_reason,
-            top_distance,
+            top_score,
             threshold,
+            mode,
         )
     if result.citations:
         cited = ", ".join(f"{citation.source}, p. {citation.page}" for citation in result.citations)
@@ -105,9 +108,9 @@ def main(argv: list[str]) -> None:
             preview = " ".join(chunk.text.split())[:120]
             marker = "" if (chunk.source, chunk.page, chunk.index) in used_keys else " [not in prompt]"
             absl.logging.info(
-                "[%d] distance=%.3f  %s p%d c%d%s: %s",
+                "[%d] score=%.3f  %s p%d c%d%s: %s",
                 index,
-                chunk.distance,
+                chunk.score,
                 chunk.source,
                 chunk.page,
                 chunk.index,

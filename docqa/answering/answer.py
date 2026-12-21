@@ -2,20 +2,22 @@
 
 import collections.abc
 import dataclasses
+import math
 import re
 import time
 
-from docqa.answering import prompt, retrieve
-from docqa.index import store
+from docqa.answering import prompt
 from docqa.ingest.chunk import count_tokens
 from docqa.llm import base
+from docqa.retrieval import base as retrieval_base
+from docqa.retrieval.base import RetrievalHit
 
 _BRACKET_PATTERN = re.compile(r"\[([^\[\]\n]+)\]")
 _CITATION_ITEM = re.compile(
     r"(?:(?P<source>[^,;\[\]\n]+?)\s*,\s*)?(?:p\.|page)\s*(?P<page>\d+)",
     re.IGNORECASE,
 )
-DEFAULT_DISTANCE_THRESHOLD = 0.35
+DEFAULT_SCORE_THRESHOLD = 0.65
 
 
 @dataclasses.dataclass(frozen=True)
@@ -33,8 +35,8 @@ class AnswerResult:
     answer: str
     citations: list[Citation]
     invalid_citations: list[Citation]
-    retrieved: list[store.SearchResult]
-    used: list[store.SearchResult]
+    retrieved: list[RetrievalHit]
+    used: list[RetrievalHit]
     model: str
     input_tokens: int
     output_tokens: int
@@ -66,7 +68,7 @@ def parse_citations(text: str) -> list[Citation]:
 
 def validate_citations(
     citations: collections.abc.Sequence[Citation],
-    chunks: collections.abc.Sequence[store.SearchResult],
+    chunks: collections.abc.Sequence[RetrievalHit],
 ) -> tuple[list[Citation], list[Citation]]:
     """Splits citations into those backed by a used chunk and those not found among them."""
     available = {(chunk.source, chunk.page) for chunk in chunks}
@@ -92,7 +94,7 @@ def estimate_cost_usd(
 
 def _refusal_result(
     model: str,
-    retrieved: list[store.SearchResult],
+    retrieved: list[RetrievalHit],
     reason: str,
     started: float,
 ) -> AnswerResult:
@@ -114,40 +116,40 @@ def _refusal_result(
 
 
 class Answerer:
-    """Retrieves chunks, gates on retrieval distance, asks the model to answer from them, validates citations."""
+    """Retrieves chunks, gates on the top score, asks the model to answer from them, validates citations."""
 
     def __init__(
         self,
-        retriever: retrieve.Retriever,
+        retriever: retrieval_base.Retriever,
         chat_model: base.ChatModel,
         k: int = 4,
         max_context_tokens: int = 2000,
         max_output_tokens: int | None = None,
-        distance_threshold: float = DEFAULT_DISTANCE_THRESHOLD,
+        score_threshold: float = DEFAULT_SCORE_THRESHOLD,
         input_price_per_million_usd: float = 0.0,
         output_price_per_million_usd: float = 0.0,
         token_count: collections.abc.Callable[[str], int] = count_tokens,
     ) -> None:
-        if distance_threshold < 0:
-            raise ValueError("distance_threshold must not be negative")
+        if not math.isfinite(score_threshold):
+            raise ValueError("score_threshold must be finite")
         self._retriever = retriever
         self._chat_model = chat_model
         self._k = k
         self._max_context_tokens = max_context_tokens
         self._max_output_tokens = max_output_tokens
-        self._distance_threshold = distance_threshold
+        self._score_threshold = score_threshold
         self._input_price = input_price_per_million_usd
         self._output_price = output_price_per_million_usd
         self._token_count = token_count
 
     def answer(self, question: str, source: str | None = None) -> AnswerResult:
-        """Answers `question`, refusing without an LLM call when retrieval evidence is too weak."""
+        """Answers `question`, refusing without an LLM call when the top retrieval score is below threshold."""
         started = time.perf_counter()
         results = self._retriever.retrieve(question, k=self._k, source=source)
         if not results:
             return _refusal_result(self._chat_model.model, results, "no_context", started)
-        if results[0].distance > self._distance_threshold:
-            return _refusal_result(self._chat_model.model, results, "distance_threshold", started)
+        if results[0].confidence < self._score_threshold:
+            return _refusal_result(self._chat_model.model, results, "score_threshold", started)
         used = prompt.select_chunks(results, self._max_context_tokens, self._token_count)
         if not used:
             return _refusal_result(self._chat_model.model, results, "no_context", started)

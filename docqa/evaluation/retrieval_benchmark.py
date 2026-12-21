@@ -14,7 +14,8 @@ from docqa.answering import retrieve
 from docqa.evaluation import retrieval_questions
 from docqa.index import embedder as embedder_module
 from docqa.index import store
-from docqa.retrieval import bm25, hybrid, rerank
+from docqa.retrieval import bm25, rerank
+from docqa.retrieval import hybrid as hybrid_module
 from docqa.retrieval.base import RetrievalHit
 
 questions_path = absl.flags.DEFINE_string(
@@ -254,7 +255,7 @@ def main(argv: list[str]) -> None:
     text_embedder = embedder_module.Embedder(embedding_model.value)
     dense_retriever = retrieve.Retriever(text_embedder, chunk_store)
     lexical_retriever = bm25.BM25Retriever(chunks)
-    hybrid_retriever = hybrid.HybridRetriever(
+    hybrid_retriever = hybrid_module.HybridRetriever(
         dense_retriever,
         lexical_retriever,
         candidate_k=candidate_k.value,
@@ -262,7 +263,7 @@ def main(argv: list[str]) -> None:
         rrf_k=rrf_k.value,
     )
     reranker = rerank.CrossEncoderReranker(reranker_model.value)
-    rerank_retriever = hybrid.HybridRetriever(
+    rerank_retriever = hybrid_module.HybridRetriever(
         dense_retriever,
         lexical_retriever,
         reranker=reranker,
@@ -271,10 +272,10 @@ def main(argv: list[str]) -> None:
         rrf_k=rrf_k.value,
     )
     search_fns = {
-        "dense": lambda question: hybrid.dense_hits(dense_retriever.retrieve(question, k=depth.value)),
-        "bm25": lambda question: lexical_retriever.search(question, k=depth.value),
-        "hybrid": lambda question: hybrid_retriever.search(question, k=depth.value),
-        "hybrid_rerank": lambda question: rerank_retriever.search(question, k=depth.value),
+        "dense": lambda question: dense_retriever.retrieve(question, k=depth.value),
+        "bm25": lambda question: lexical_retriever.retrieve(question, k=depth.value),
+        "hybrid": lambda question: hybrid_retriever.retrieve(question, k=depth.value),
+        "hybrid_rerank": lambda question: rerank_retriever.retrieve(question, k=depth.value),
     }
     configs: dict[str, list[dict]] = {}
     for key, search_fn in search_fns.items():

@@ -1,11 +1,13 @@
 """Sweeps refusal thresholds over the evaluation questions using retrieval only."""
 
+import os
 import pathlib
 
 import absl.app
 import absl.flags
 import absl.logging
 
+from docqa import config
 from docqa.answering import retrieve
 from docqa.evaluation import questions, refusal_metrics
 from docqa.index import embedder, store
@@ -16,10 +18,15 @@ questions_path = absl.flags.DEFINE_string(
 chroma_dir = absl.flags.DEFINE_string(name="chroma_dir", default="data/chroma", help="Persistent index directory.")
 model = absl.flags.DEFINE_string(name="model", default=embedder.MODEL_NAME, help="Sentence-transformers model name.")
 k = absl.flags.DEFINE_integer(name="k", default=4, help="Chunks retrieved per question.")
+retrieval_mode = absl.flags.DEFINE_string(
+    name="retrieval_mode",
+    default=None,
+    help="dense, hybrid or hybrid_rerank; defaults to RETRIEVAL_MODE or the project default.",
+)
 thresholds = absl.flags.DEFINE_string(
     name="thresholds",
-    default=",".join(f"{threshold:.2f}" for threshold in refusal_metrics.DEFAULT_THRESHOLDS),
-    help="Comma-separated cosine-distance thresholds to sweep.",
+    default=None,
+    help="Comma-separated score thresholds to sweep; defaults to the grid for the retrieval mode.",
 )
 
 
@@ -31,10 +38,12 @@ def _parse_thresholds(raw: str) -> list[float]:
 
 
 def main(argv: list[str]) -> None:
-    """Scores every eval question, logs per-question distances/hits and the threshold trade-off table."""
+    """Scores every eval question for one retrieval mode, logging per-question scores and the threshold sweep."""
     del argv  # Unused.
+    mode = config.resolve_retrieval_mode(retrieval_mode.value or os.environ.get("RETRIEVAL_MODE"))
     loaded_questions = questions.load_questions(pathlib.Path(questions_path.value))
-    retriever = retrieve.Retriever(
+    retriever = retrieve.create_retriever(
+        mode,
         embedder.Embedder(model.value),
         store.ChunkStore(pathlib.Path(chroma_dir.value)),
     )
@@ -42,7 +51,8 @@ def main(argv: list[str]) -> None:
     answerable = [score for score in scores if score.question.answerable]
     hits = sum(1 for score in answerable if score.hit_at_k)
     absl.logging.info(
-        "Answerable: %d, hit@%d: %d/%d (%.0f%%) | Unanswerable: %d",
+        "Mode: %s | Answerable: %d, hit@%d: %d/%d (%.0f%%) | Unanswerable: %d",
+        mode,
         len(answerable),
         k.value,
         hits,
@@ -51,17 +61,18 @@ def main(argv: list[str]) -> None:
         len(scores) - len(answerable),
     )
     for score in scores:
-        distance = f"{score.top1_distance:.3f}" if score.top1_distance is not None else "none"
+        top1 = f"{score.top1_score:.4f}" if score.top1_score is not None else "none"
         kind = "in " if score.question.answerable else "out"
         hit = "" if score.hit_at_k is None else f"hit={score.hit_at_k}"
         absl.logging.info(
-            "%s %s top1=%s %s p%s %s", score.question.id, kind, distance, score.top1_source, score.top1_page, hit
+            "%s %s top1=%s %s p%s %s", score.question.id, kind, top1, score.top1_source, score.top1_page, hit
         )
-    metrics_list = refusal_metrics.sweep(scores, _parse_thresholds(thresholds.value))
+    grid = _parse_thresholds(thresholds.value) if thresholds.value else list(config.DEFAULT_THRESHOLD_GRIDS[mode])
+    metrics_list = refusal_metrics.sweep(scores, grid)
     absl.logging.info("threshold  false_refusals  out_of_scope_refused  balanced_accuracy")
     for item in metrics_list:
         absl.logging.info(
-            "%.2f       %2d/%-2d          %2d/%-2d                 %.3f",
+            "%.4f     %2d/%-2d          %2d/%-2d                 %.3f",
             item.threshold,
             item.false_refusals,
             item.answerable_total,
@@ -71,7 +82,8 @@ def main(argv: list[str]) -> None:
         )
     best = refusal_metrics.choose_threshold(metrics_list)
     absl.logging.info(
-        "Suggested threshold: %.2f (false refusals %d/%d, out-of-scope refused %d/%d, balanced accuracy %.3f)",
+        "Suggested threshold for %s: %.4f (false refusals %d/%d, out-of-scope refused %d/%d, balanced accuracy %.3f)",
+        mode,
         best.threshold,
         best.false_refusals,
         best.answerable_total,

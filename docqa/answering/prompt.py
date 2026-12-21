@@ -2,9 +2,9 @@
 
 import collections.abc
 
-from docqa.index.store import SearchResult
 from docqa.ingest.chunk import count_tokens
 from docqa.llm.base import ChatMessage
+from docqa.retrieval.base import RetrievalHit
 
 REFUSAL = "I don't know."
 SYSTEM_PROMPT = (
@@ -19,7 +19,7 @@ SYSTEM_PROMPT = (
 _NO_CONTEXT = "(no context retrieved)"
 
 
-def format_context(results: collections.abc.Sequence[SearchResult]) -> str:
+def format_context(results: collections.abc.Sequence[RetrievalHit]) -> str:
     """Labels each retrieved chunk with its source file name and page for citations."""
     if not results:
         return _NO_CONTEXT
@@ -30,14 +30,14 @@ def format_context(results: collections.abc.Sequence[SearchResult]) -> str:
 
 
 def select_chunks(
-    results: collections.abc.Sequence[SearchResult],
+    results: collections.abc.Sequence[RetrievalHit],
     max_context_tokens: int,
     token_count: collections.abc.Callable[[str], int] = count_tokens,
-) -> list[SearchResult]:
+) -> list[RetrievalHit]:
     """Keeps best-ranked chunks until adding the next one exceeds the context token budget."""
     if max_context_tokens <= 0:
         raise ValueError("max_context_tokens must be positive")
-    selected: list[SearchResult] = []
+    selected: list[RetrievalHit] = []
     for result in results:
         candidate = [*selected, result]
         if token_count(format_context(candidate)) > max_context_tokens:
@@ -48,7 +48,7 @@ def select_chunks(
 
 def build_prompt(
     question: str,
-    results: collections.abc.Sequence[SearchResult],
+    results: collections.abc.Sequence[RetrievalHit],
     max_context_tokens: int = 2000,
     token_count: collections.abc.Callable[[str], int] = count_tokens,
 ) -> list[ChatMessage]:

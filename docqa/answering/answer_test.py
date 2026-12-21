@@ -1,8 +1,8 @@
 import absl.testing.absltest
 
 from docqa.answering import answer, prompt
-from docqa.index.store import SearchResult
 from docqa.llm import base
+from docqa.retrieval.base import RetrievalHit
 
 
 def _word_count(text: str) -> int:
@@ -10,11 +10,11 @@ def _word_count(text: str) -> int:
 
 
 class _FakeRetriever:
-    def __init__(self, results: list[SearchResult]) -> None:
+    def __init__(self, results: list[RetrievalHit]) -> None:
         self.results = results
         self.calls: list[tuple[str, int, str | None]] = []
 
-    def retrieve(self, question: str, k: int = 4, source: str | None = None) -> list[SearchResult]:
+    def retrieve(self, question: str, k: int = 4, source: str | None = None) -> list[RetrievalHit]:
         self.calls.append((question, k, source))
         return self.results[:k]
 
@@ -49,8 +49,8 @@ class _FakeChatModel:
 class AnswererTest(absl.testing.absltest.TestCase):
     def setUp(self) -> None:
         self.results = [
-            SearchResult(source="a.pdf", page=3, index=0, text="Risks are measured before launch.", distance=0.1),
-            SearchResult(source="b.pdf", page=7, index=1, text="Governance actions are listed.", distance=0.2),
+            RetrievalHit(source="a.pdf", page=3, index=0, text="Risks are measured before launch.", score=0.9),
+            RetrievalHit(source="b.pdf", page=7, index=1, text="Governance actions are listed.", score=0.8),
         ]
 
     def test_returns_answer_valid_citations_and_stats(self) -> None:
@@ -108,12 +108,12 @@ class AnswererTest(absl.testing.absltest.TestCase):
         self.assertEqual(result.refusal_reason, "no_context")
         self.assertEqual(model.calls, [])
 
-    def test_refuses_when_top_distance_exceeds_threshold(self) -> None:
+    def test_refuses_when_top_score_is_below_threshold(self) -> None:
         model = _FakeChatModel("should not be called")
         answerer = answer.Answerer(
             _FakeRetriever(self.results),
             model,
-            distance_threshold=0.05,
+            score_threshold=0.95,
             token_count=_word_count,
         )
 
@@ -121,18 +121,18 @@ class AnswererTest(absl.testing.absltest.TestCase):
 
         self.assertEqual(result.answer, prompt.REFUSAL)
         self.assertTrue(result.refused)
-        self.assertEqual(result.refusal_reason, "distance_threshold")
+        self.assertEqual(result.refusal_reason, "score_threshold")
         self.assertEqual(result.retrieved, self.results)
         self.assertEqual(result.used, [])
         self.assertEqual((result.input_tokens, result.output_tokens, result.cost_usd), (0, 0, 0.0))
         self.assertEqual(model.calls, [])
 
-    def test_top_distance_equal_to_threshold_is_accepted(self) -> None:
+    def test_top_score_equal_to_threshold_is_accepted(self) -> None:
         model = _FakeChatModel("Risks are measured [a.pdf, p. 3].")
         answerer = answer.Answerer(
             _FakeRetriever(self.results),
             model,
-            distance_threshold=0.1,
+            score_threshold=0.9,
             token_count=_word_count,
         )
 
@@ -142,9 +142,11 @@ class AnswererTest(absl.testing.absltest.TestCase):
         self.assertEqual(result.citations, [answer.Citation(source="a.pdf", page=3)])
         self.assertLen(model.calls, 1)
 
-    def test_negative_threshold_raises(self) -> None:
+    def test_non_finite_threshold_raises(self) -> None:
         with self.assertRaises(ValueError):
-            answer.Answerer(_FakeRetriever(self.results), _FakeChatModel("x"), distance_threshold=-0.1)
+            answer.Answerer(_FakeRetriever(self.results), _FakeChatModel("x"), score_threshold=float("nan"))
+        with self.assertRaises(ValueError):
+            answer.Answerer(_FakeRetriever(self.results), _FakeChatModel("x"), score_threshold=float("inf"))
 
     def test_chunks_excluded_by_budget_cannot_be_cited(self) -> None:
         model = _FakeChatModel("Risks [a.pdf, p. 3] and governance [b.pdf, p. 7].")

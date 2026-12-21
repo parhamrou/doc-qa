@@ -24,13 +24,13 @@ class BM25Retriever:
         tokenized = [tokenize(chunk.text) for chunk in self._chunks]
         self._bm25 = BM25Okapi(tokenized) if any(tokenized) else None
 
-    def search(self, query: str, k: int = 5) -> list[RetrievalHit]:
+    def retrieve(self, question: str, k: int = 5, source: str | None = None) -> list[RetrievalHit]:
         """Returns up to `k` positive-score chunks ordered by descending BM25 score."""
         if k <= 0:
             raise ValueError("k must be positive")
-        if not query.strip():
-            raise ValueError("query must not be empty")
-        terms = tokenize(query)
+        if not question.strip():
+            raise ValueError("question must not be empty")
+        terms = tokenize(question)
         if not terms or self._bm25 is None:
             return []
         scores = self._bm25.get_scores(terms)
@@ -41,6 +41,8 @@ class BM25Retriever:
             if score <= 0.0:
                 break
             chunk = self._chunks[index]
+            if source is not None and chunk.source != source:
+                continue
             hits.append(
                 RetrievalHit(
                     source=chunk.source,

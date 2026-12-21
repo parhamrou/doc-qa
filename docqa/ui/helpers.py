@@ -18,7 +18,8 @@ _SECRET_KEYS = (
     "OPENROUTER_API_KEY",
     "OPENAI_API_KEY",
     "ANTHROPIC_API_KEY",
-    "REFUSAL_DISTANCE_THRESHOLD",
+    "RETRIEVAL_MODE",
+    "REFUSAL_SCORE_THRESHOLD",
     "LLM_INPUT_COST_PER_MILLION_USD",
     "LLM_OUTPUT_COST_PER_MILLION_USD",
 )
@@ -36,7 +37,8 @@ def result_to_state(question: str, result: answer.AnswerResult) -> dict:
             "source": chunk.source,
             "page": chunk.page,
             "index": chunk.index,
-            "distance": chunk.distance,
+            "score": chunk.score,
+            "gate_score": chunk.gate_score,
             "text": chunk.text,
             "used": (chunk.source, chunk.page, chunk.index) in used_keys,
         }

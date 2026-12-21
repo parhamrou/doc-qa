@@ -5,7 +5,7 @@ import pymupdf
 
 from docqa.answering import answer
 from docqa.index import store
-from docqa.index.store import SearchResult
+from docqa.retrieval.base import RetrievalHit
 from docqa.ui import helpers
 
 
@@ -49,10 +49,10 @@ class HelpersTest(absl.testing.absltest.TestCase):
             citations=[answer.Citation(source="a.pdf", page=3)],
             invalid_citations=[answer.Citation(source="bad.pdf", page=9)],
             retrieved=[
-                SearchResult(source="a.pdf", page=3, index=0, text="used text", distance=0.1),
-                SearchResult(source="b.pdf", page=7, index=1, text="unused text", distance=0.2),
+                RetrievalHit(source="a.pdf", page=3, index=0, text="used text", score=0.9),
+                RetrievalHit(source="b.pdf", page=7, index=1, text="unused text", score=0.8),
             ],
-            used=[SearchResult(source="a.pdf", page=3, index=0, text="used text", distance=0.1)],
+            used=[RetrievalHit(source="a.pdf", page=3, index=0, text="used text", score=0.9)],
             model="test-model",
             input_tokens=100,
             output_tokens=20,
@@ -68,6 +68,7 @@ class HelpersTest(absl.testing.absltest.TestCase):
         self.assertEqual(state["citations"], [{"source": "a.pdf", "page": 3}])
         self.assertEqual(state["invalid_citations"], [{"source": "bad.pdf", "page": 9}])
         self.assertEqual([chunk["used"] for chunk in state["retrieved"]], [True, False])
+        self.assertEqual([chunk["score"] for chunk in state["retrieved"]], [0.9, 0.8])
         self.assertEqual(state["stats"]["model"], "test-model")
         self.assertEqual(helpers.format_citations(state["citations"]), "a.pdf, p. 3")
         self.assertIn("Cost:** $0.000000", helpers.format_stats(state["stats"]))
@@ -76,11 +77,25 @@ class HelpersTest(absl.testing.absltest.TestCase):
         env = {"GEMINI_API_KEY": "existing"}
 
         helpers.load_secrets_into_env(
-            {"GEMINI_API_KEY": "secret", "LLM_MODEL": "model-x", "IGNORED": "value"},
+            {
+                "GEMINI_API_KEY": "secret",
+                "LLM_MODEL": "model-x",
+                "RETRIEVAL_MODE": "hybrid",
+                "REFUSAL_SCORE_THRESHOLD": "0.02",
+                "IGNORED": "value",
+            },
             env=env,
         )
 
-        self.assertEqual(env, {"GEMINI_API_KEY": "existing", "LLM_MODEL": "model-x"})
+        self.assertEqual(
+            env,
+            {
+                "GEMINI_API_KEY": "existing",
+                "LLM_MODEL": "model-x",
+                "RETRIEVAL_MODE": "hybrid",
+                "REFUSAL_SCORE_THRESHOLD": "0.02",
+            },
+        )
 
     def test_save_uploaded_pdfs_saves_and_rejects_non_pdf(self) -> None:
         directory = pathlib.Path(self.create_tempdir().full_path) / "pdfs"

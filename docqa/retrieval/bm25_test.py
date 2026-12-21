@@ -22,7 +22,7 @@ class BM25RetrieverTest(absl.testing.absltest.TestCase):
         self.retriever = bm25.BM25Retriever(self.chunks)
 
     def test_ranks_exact_section_code_first(self) -> None:
-        hits = self.retriever.search("What does GOVERN 1.4 say?", k=2)
+        hits = self.retriever.retrieve("What does GOVERN 1.4 say?", k=2)
 
         self.assertTrue(hits)
         self.assertEqual((hits[0].source, hits[0].page), ("a.pdf", 2))
@@ -30,15 +30,21 @@ class BM25RetrieverTest(absl.testing.absltest.TestCase):
         self.assertGreaterEqual(hits[0].score, hits[1].score)
 
     def test_respects_k_and_returns_no_zero_score_hits(self) -> None:
-        self.assertLen(self.retriever.search("MEASURE 2.5", k=1), 1)
-        self.assertEqual(self.retriever.search("nonexistent vocabulary term", k=5), [])
+        self.assertLen(self.retriever.retrieve("MEASURE 2.5", k=1), 1)
+        self.assertEqual(self.retriever.retrieve("nonexistent vocabulary term", k=5), [])
+
+    def test_source_filter_skips_other_sources(self) -> None:
+        self.assertEqual(self.retriever.retrieve("MEASURE 2.5", k=5, source="a.pdf"), [])
+        hits = self.retriever.retrieve("GOVERN 1.4", k=5, source="a.pdf")
+        self.assertTrue(hits)
+        self.assertEqual({hit.source for hit in hits}, {"a.pdf"})
 
     def test_empty_corpus_and_invalid_arguments(self) -> None:
-        self.assertEqual(bm25.BM25Retriever([]).search("anything", k=3), [])
+        self.assertEqual(bm25.BM25Retriever([]).retrieve("anything", k=3), [])
         with self.assertRaises(ValueError):
-            self.retriever.search("   ", k=3)
+            self.retriever.retrieve("   ", k=3)
         with self.assertRaises(ValueError):
-            self.retriever.search("anything", k=0)
+            self.retriever.retrieve("anything", k=0)
 
 
 if __name__ == "__main__":
